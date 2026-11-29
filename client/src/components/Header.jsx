@@ -51,7 +51,6 @@ function IconChevron() {
 export default function Header({ announcement }) {
   const site = useSiteContent();
   const shopName = site?.storeName || 'AROMA LANE';
-  const arabic = site?.arabicLine || 'عطور فاخرة';
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { user } = useSelector((s) => s.auth);
@@ -121,7 +120,7 @@ export default function Header({ announcement }) {
     <header ref={headerRef} className="fixed inset-x-0 top-0 z-40">
       {announcement && !scrolled && (
         <div className="overflow-hidden border-b border-[#c6a15b]/40 bg-[#0e0c0a] text-[#e8d7b0]">
-          <div className="marquee-track flex w-max gap-12 whitespace-nowrap px-4 py-2 text-xs tracking-[0.14em]">
+          <div className="marquee-track flex w-max gap-12 whitespace-nowrap px-4 py-1 text-[11px] tracking-[0.14em]">
             <span>{announcement}</span>
             <span>{announcement}</span>
           </div>
@@ -132,8 +131,12 @@ export default function Header({ announcement }) {
           scrolled ? 'border-[#e6d8c2] bg-[#fbf7f1]' : 'border-[#e6d8c2]/80 bg-[#fbf7f1]/95 backdrop-blur-md'
         }`}
       >
-        {scrolled && (
-          <div className="container-pad hidden h-[54px] grid-cols-[7.5rem_minmax(0,1fr)_7.5rem] items-center md:grid">
+        <div className="container-pad hidden h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 md:grid">
+            <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-2.5">
+              <img src="/logo.png" alt="" className="h-11 w-11 object-contain" />
+              <span className="font-display text-[15px] tracking-[0.28em]">{shopName}</span>
+            </Link>
             <div className="relative">
               <button
                 type="button"
@@ -176,6 +179,7 @@ export default function Header({ announcement }) {
                   )}
                 </div>
               )}
+            </div>
             </div>
 
             <nav className="flex items-center justify-center gap-6 text-[13px] lowercase text-[#3a322b]">
@@ -232,18 +236,13 @@ export default function Header({ announcement }) {
               </button>
             </div>
           </div>
-        )}
 
-        <div
-          className={`container-pad grid grid-cols-[1fr_auto_1fr] items-center gap-4 transition-all duration-300 ${
-            scrolled ? 'py-1.5 md:hidden' : 'py-4'
-          }`}
-        >
+        <div className="container-pad grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-2 md:hidden">
           <div className="flex items-center gap-3">
             <button className="md:hidden" aria-label="Menu" onClick={() => dispatch(toggleMobileNav())}>
               ☰
             </button>
-            <div className={`relative hidden w-full max-w-xs md:block ${scrolled ? 'opacity-90' : ''}`}>
+            <div className="relative hidden w-full max-w-xs md:block">
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
@@ -251,9 +250,7 @@ export default function Header({ announcement }) {
                   if (e.key === 'Enter') submitSearch();
                 }}
                 placeholder="Search fragrances"
-                className={`w-full border-b border-border bg-transparent text-sm outline-none transition-all ${
-                  scrolled ? 'py-1' : 'py-2'
-                }`}
+                className="w-full border-b border-border bg-transparent py-1 text-sm outline-none"
               />
               {suggestions.length > 0 && (
                 <div className="absolute left-0 right-0 top-full z-50 border border-border bg-surface shadow-lg">
@@ -277,30 +274,17 @@ export default function Header({ announcement }) {
             <img
               src="/logo.png"
               alt={shopName}
-              className={`mx-auto object-contain transition-all duration-300 ${
-                scrolled ? 'h-8 w-8 md:h-9 md:w-9' : 'h-14 w-14 md:h-[68px] md:w-[68px]'
-              }`}
+              className="mx-auto h-9 w-9 object-contain"
             />
             <div
-              className={`font-display tracking-[0.32em] transition-all duration-300 ${
-                scrolled ? 'mt-0 text-sm md:text-base' : 'mt-1 text-lg md:text-[22px]'
-              }`}
+              className="mt-0.5 font-display text-sm tracking-[0.28em]"
             >
               {shopName}
             </div>
-            {!scrolled && arabic && (
-              <p className="mt-0.5 text-center">
-                <span className="font-arabic inline-block text-[15px] leading-none text-[#c6a15b]" dir="rtl" lang="ar">
-                  {arabic}
-                </span>
-              </p>
-            )}
           </Link>
 
           <div
-            className={`flex items-center justify-end gap-5 text-xs uppercase tracking-[0.14em] transition-all ${
-              scrolled ? 'gap-4' : 'gap-5'
-            }`}
+            className="flex items-center justify-end gap-3.5 text-[11px] uppercase tracking-[0.14em]"
           >
             <Link to={user ? '/account' : '/account/login'} className="hidden sm:inline hover:text-secondary">
               {user ? 'Account' : 'Login'}
@@ -320,9 +304,7 @@ export default function Header({ announcement }) {
         </div>
 
         <nav
-          className={`container-pad items-center justify-center gap-9 border-t border-border/50 pb-3.5 pt-3 text-[11px] uppercase tracking-[0.2em] ${
-            scrolled ? 'hidden' : 'hidden md:flex'
-          }`}
+          className="hidden"
         >
           {menus.map((item) => (
             <div

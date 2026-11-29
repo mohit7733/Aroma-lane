@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { inr } from '../lib/api';
 import ProductCard from '../components/ProductCard';
-import ScrollAtmosphere from '../components/ScrollAtmosphere';
 import Seo from '../components/Seo';
 import { Button, SectionHeading, Spinner } from '../components/ui';
 import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
@@ -54,7 +53,6 @@ export default function HomePage() {
     ? data.content.trustItems
     : ['Authentic sealed bottles', 'Honest decants', 'Free shipping above ₹999'];
   const shopName = data.content?.storeName || 'AROMA LANE';
-  const arabic = data.content?.arabicLine || 'عطور فاخرة';
   const giftPool = [
     ...(data.giftSets || []),
     ...(data.featured || []),
@@ -69,62 +67,46 @@ export default function HomePage() {
       <Seo title="Premium Perfumes & Decants" description="Shop AROMA LANE for authentic perfumes, decants, and gift sets." />
 
       {hero && (
-        <section className="relative min-h-[92vh] overflow-hidden bg-[#171412]" data-lux="hero">
-          <div className="absolute inset-0 overflow-hidden">
+        <section className="relative bg-[#120f0c]" data-lux="hero">
+          <Link to={hero.href || '/collections/bestsellers'} className="block">
             <img
               key={hero._id || slide}
               src={hero.image}
-              alt=""
-              data-lux="hero-media"
-              className="absolute inset-0 h-[120%] w-full object-cover will-change-transform"
+              alt={hero.title || shopName}
+              className="mx-auto block max-h-[calc(100vh-6.5rem)] w-full object-contain"
             />
-          </div>
-          <div
-            data-lux="hero-veil"
-            className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/20"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
-          <ScrollAtmosphere />
-          <div className="container-pad relative z-[2] flex min-h-[92vh] flex-col justify-end pb-16 pt-32 md:pb-24">
-            <div className="max-w-2xl text-white" data-lux="hero-copy">
-              <p className="mb-2 text-left">
-                <span className="font-arabic inline-block text-3xl leading-none text-[#e4c98a]" dir="rtl" lang="ar">
-                  {arabic}
-                </span>
-              </p>
-              <p className="mb-4 text-[11px] uppercase tracking-[0.42em] text-secondary">{shopName}</p>
-              <h1 className="font-display text-5xl leading-[0.95] md:text-7xl lg:text-8xl">{hero.title}</h1>
-              <p className="mt-5 max-w-lg text-base text-white/75 md:text-lg">{hero.subtitle}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link to={hero.href || '/collections/bestsellers'}>
-                  <Button variant="secondary" className="min-w-40 px-8 py-3">
-                    {hero.ctaLabel || 'Shop now'}
-                  </Button>
-                </Link>
-                <Link
-                  to={copy.heroSecondary?.href || '/collections/gift-sets'}
-                  className="text-sm uppercase tracking-[0.2em] text-white/80 underline-offset-4 hover:text-white hover:underline"
-                >
-                  {copy.heroSecondary?.label || 'Explore gifts'}
-                </Link>
-              </div>
-            </div>
-            {heroes.length > 1 && (
-              <div className="mt-10 flex gap-2">
+          </Link>
+          {heroes.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous banner"
+                onClick={() => setSlide((s) => (s - 1 + heroes.length) % heroes.length)}
+                className="absolute left-3 top-1/2 z-[2] flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-lg text-white backdrop-blur-sm transition hover:bg-black/55"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                aria-label="Next banner"
+                onClick={() => setSlide((s) => (s + 1) % heroes.length)}
+                className="absolute right-3 top-1/2 z-[2] flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-lg text-white backdrop-blur-sm transition hover:bg-black/55"
+              >
+                ›
+              </button>
+              <div className="absolute bottom-3 left-1/2 z-[2] flex -translate-x-1/2 gap-2">
                 {heroes.map((h, i) => (
                   <button
                     key={h._id || i}
-                    aria-label={`Slide ${i + 1}`}
+                    type="button"
+                    aria-label={`Banner ${i + 1}`}
                     onClick={() => setSlide(i)}
-                    className={`h-1 transition-all ${i === slide ? 'w-10 bg-secondary' : 'w-5 bg-white/35 hover:bg-white/60'}`}
+                    className={`h-1.5 rounded-full transition-all ${i === slide ? 'w-6 bg-[#c6a15b]' : 'w-1.5 bg-white/70'}`}
                   />
                 ))}
               </div>
-            )}
-          </div>
-          <div className="lux-scroll-hint pointer-events-none absolute bottom-6 left-1/2 z-[2] -translate-x-1/2 text-[10px] uppercase tracking-[0.35em] text-white/45">
-            Scroll
-          </div>
+            </>
+          )}
         </section>
       )}
 
@@ -281,43 +263,43 @@ export default function HomePage() {
       )}
 
       {notes.length > 0 && (
-      <section className="container-pad py-16 md:py-24" data-lux="section">
-        <SectionHeading
-          align="center"
-          eyebrow={copy.notes?.eyebrow || 'Notes'}
-          title={copy.notes?.title || 'Shop by scent family'}
-          subtitle={copy.notes?.subtitle}
-        />
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5" data-lux="stagger">
-          {notes.map((c) => (
-            <Link
-              key={c._id}
-              to={`/collections/${c.slug}`}
-              className="group relative aspect-[5/4] overflow-hidden bg-[#efe8dc]"
-              data-lux="clip"
-            >
-              {c.image && (
-                <img
-                  src={c.image}
-                  alt={c.name}
-                  data-lux="parallax"
-                  data-speed="10"
-                  className="absolute inset-0 h-[120%] w-full object-cover will-change-transform"
-                />
-              )}
-              <div className="absolute inset-0 bg-black/35 transition group-hover:bg-black/45" />
-              <div className="absolute inset-0 flex items-end p-5">
-                <div>
-                  <p className="font-display text-2xl text-white md:text-3xl">{c.name}</p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/70 opacity-0 transition group-hover:opacity-100">
-                    Explore →
-                  </p>
+        <section className="container-pad py-16 md:py-24" data-lux="section">
+          <SectionHeading
+            align="center"
+            eyebrow={copy.notes?.eyebrow || 'Notes'}
+            title={copy.notes?.title || 'Shop by scent family'}
+            subtitle={copy.notes?.subtitle}
+          />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5" data-lux="stagger">
+            {notes.map((c) => (
+              <Link
+                key={c._id}
+                to={`/collections/${c.slug}`}
+                className="group relative aspect-[5/4] overflow-hidden bg-[#efe8dc]"
+                data-lux="clip"
+              >
+                {c.image && (
+                  <img
+                    src={c.image}
+                    alt={c.name}
+                    data-lux="parallax"
+                    data-speed="10"
+                    className="absolute inset-0 h-[120%] w-full object-cover will-change-transform"
+                  />
+                )}
+                <div className="absolute inset-0 bg-black/35 transition group-hover:bg-black/45" />
+                <div className="absolute inset-0 flex items-end p-5">
+                  <div>
+                    <p className="font-display text-2xl text-white md:text-3xl">{c.name}</p>
+                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/70 opacity-0 transition group-hover:opacity-100">
+                      Explore →
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
       <section className="border-y border-border bg-surface" data-lux="section">
