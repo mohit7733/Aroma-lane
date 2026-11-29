@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Website guide (for client review)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Outfit:wght@400;500;600&display=swap');
+:root { --ink:#1c1a17; --muted:#6b655c; --line:#ddd5c8; --bg:#f6f3ee; --accent:#a68456; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Outfit, system-ui, sans-serif; color:var(--ink); background:#fff; line-height:1.55; font-size:14px; }
+.wrap { max-width:900px; margin:0 auto; padding:40px 28px 64px; }
+header.doc { border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:28px; }
+header.doc p.brand { font-family:'Cormorant Garamond', Georgia, serif; font-size:28px; letter-spacing:.12em; margin:0; }
+header.doc p.meta { color:var(--muted); margin:6px 0 0; font-size:12px; text-transform:uppercase; letter-spacing:.14em; }
+h1 { font-family:'Cormorant Garamond', Georgia, serif; font-size:32px; margin:0 0 12px; }
+h2 { font-family:'Cormorant Garamond', Georgia, serif; font-size:24px; margin:36px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+h3 { font-size:16px; margin:22px 0 8px; }
+ul, ol { padding-left:1.25rem; }
+code { background:var(--bg); padding:1px 5px; font-size:12px; }
+table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:12.5px; }
+th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
+th { background:var(--bg); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+tr:nth-child(even) td { background:#fcfbf8; }
+hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+.note { background:var(--bg); border-left:3px solid var(--accent); padding:10px 14px; margin:16px 0; }
+@media print {
+  body { font-size:11.5px; }
+  .wrap { padding:0; max-width:none; }
+  h2 { break-after: avoid; }
+  table { break-inside: avoid; }
+  a { color:inherit; text-decoration:none; }
+  .noprint { display:none !important; }
+}
+.toolbar { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:10px 28px; display:flex; gap:10px; z-index:5; }
+.toolbar button, .toolbar a { font:inherit; font-size:13px; padding:8px 14px; border:1px solid var(--ink); background:var(--ink); color:#fff; text-decoration:none; cursor:pointer; }
+.toolbar a.secondary { background:#fff; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="toolbar noprint">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <a class="secondary" href="./AROMA-LANE-Client-Guides.zip">Download ZIP</a>
+</div>
+<div class="wrap">
+<header class="doc">
+  <p class="brand">AROMA LANE</p>
+  <p class="meta">Client handoff · Storefront</p>
+  <h1>Website guide (for client review)</h1>
+</header>
+<p>This document explains the <strong>customer-facing storefront</strong>: every main page, what the shopper sees, and which admin data powers it.</p>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Website URL</td><td><code>http://localhost:5173/</code> (or your live domain)</td></tr>
+<tr><td>Brand</td><td><strong>AROMA LANE</strong></td></tr>
+<tr><td>Style</td><td>Premium perfume / decant boutique (inspired by Scentira, Perfume Network, Whiff Culture — original brand)</td></tr>
+</tbody></table>
+<hr>
+<h2>1. Global chrome (every page)</h2>
+<h3>Announcement bar</h3>
+<ul><li>Black top ticker.</li><li>Text comes from <strong>Admin → Settings → Announcement bar text</strong>.</li><li>Typical: free shipping + complimentary samples messaging.</li></ul>
+<h3>Header</h3>
+<ul><li>Search (“Search fragrances”) → <code>/search?q=…</code></li><li>Logo → home</li><li>Account / Login → <code>/account</code> or <code>/account/login</code></li><li>Wishlist → <code>/account/wishlist</code> (login required to save)</li><li>Bag → opens <strong>cart drawer</strong></li></ul>
+<h3>Main navigation</h3>
+<p>Typical links (from menus / routes):</p>
+<ul><li>Shop / For Him / For Her / Collections / Brands / About</li></ul>
+<h3>Footer</h3>
+<ul><li>Brand blurb + support email/phone (<strong>Settings</strong>)</li><li>Links: About, Contact, FAQ, Track order, Shipping, Returns, Privacy, Terms</li><li><strong>Newsletter</strong> email field + Join → saves to <strong>Admin → Newsletter</strong></li><li>Success message: <em>“Subscribed. Welcome to the lane.”</em></li></ul>
+<hr>
+<h2>2. Homepage <code>/</code></h2>
+<p>Built from CMS + catalog flags.</p>
+<table><thead><tr><th>Section</th><th>What shopper sees</th><th>Admin source</th></tr></thead><tbody>
+<tr><td>Hero slider</td><td>Full-bleed image, title, subtitle, CTA</td><td><strong>Banners</strong> with placement <code>hero</code></td></tr>
+<tr><td>Story circles</td><td>Round tiles under hero</td><td><strong>Banners</strong> with placement <code>story</code></td></tr>
+<tr><td>Shop the edit</td><td>Large collection tiles</td><td><strong>Collections</strong> with Featured on homepage</td></tr>
+<tr><td>Everyone’s favourite</td><td>Product grid</td><td>Products with <strong>bestseller</strong></td></tr>
+<tr><td>Promo band</td><td>Mid-page image + CTA</td><td><strong>Banners</strong> with placement <code>promo</code></td></tr>
+<tr><td>New arrivals</td><td>Product grid</td><td>Products with <strong>newArrival</strong></td></tr>
+<tr><td>Shop by scent family</td><td>Image tiles (Woody, Floral…)</td><td>Collections returned as scent families</td></tr>
+<tr><td>Shop by brand</td><td>Brand cards with logos</td><td><strong>Brands</strong> (logo)</td></tr>
+<tr><td>Worn and loved</td><td>Star ratings + quotes</td><td><strong>Settings → Notes from customers</strong></td></tr>
+</tbody></table>
+<p><strong>Product cards show:</strong> image (hover second image), % off, New / Bestseller badges, brand, name, price + MRP, rating, Quick add, View (quick view).</p>
+<hr>
+<h2>3. Collections (PLP) <code>/collections/{slug}</code></h2>
+<p>Examples: <code>/collections/bestsellers</code>, <code>/collections/for-him</code>, <code>/collections/middle-eastern</code></p>
+<table><thead><tr><th>Element</th><th>Description</th></tr></thead><tbody>
+<tr><td>Hero</td><td>Collection image + name + description</td></tr>
+<tr><td>Filters</td><td>Brand, gender, family, concentration, in-stock, price min/max</td></tr>
+<tr><td>Sort</td><td>Featured, bestselling, newest, price, rating</td></tr>
+<tr><td>Grid</td><td>Product cards</td></tr>
+<tr><td>Pagination</td><td>Page numbers when many products</td></tr>
+</tbody></table>
+<p><strong>Admin:</strong> create collection → attach products via Product → Collections chips.</p>
+<hr>
+<h2>4. Brands</h2>
+<h3>Brand index <code>/brands</code></h3>
+<ul><li>Grid of houses with banner/logo, name, short description.</li></ul>
+<h3>Brand page <code>/brands/{slug}</code></h3>
+<ul><li>Hero image (banner preferred)</li><li>Description</li><li>Product grid for that house</li></ul>
+<p><strong>Admin:</strong> Brands tab (name, logo, banner, SEO, description).</p>
+<hr>
+<h2>5. Product detail (PDP) <code>/products/{slug}</code></h2>
+<table><thead><tr><th>Block</th><th>Details</th></tr></thead><tbody>
+<tr><td>Gallery</td><td>Primary + secondary images; thumbnails</td></tr>
+<tr><td>Brand link</td><td>Goes to brand page</td></tr>
+<tr><td>Title, rating</td><td>Name + average stars / count</td></tr>
+<tr><td>Price</td><td>Selling price, MRP strike, <strong>% off</strong></td></tr>
+<tr><td>Meta</td><td>Concentration · gender · taxes note</td></tr>
+<tr><td>Size picker</td><td>Each variant with its own price; sold-out disabled</td></tr>
+<tr><td>Qty</td><td>− / +</td></tr>
+<tr><td>Actions</td><td>Add to bag · Buy now · Wishlist</td></tr>
+<tr><td>Trust row</td><td>Free shipping / Partial COD / Authenticity</td></tr>
+<tr><td>In this set</td><td>Gift-set vial list (when product is a gift set)</td></tr>
+<tr><td>Specs</td><td>Longevity, sillage, family</td></tr>
+<tr><td>Tabs</td><td>Description · Notes (top/heart/base) · Reviews</td></tr>
+<tr><td>Write a review</td><td>Logged-in customers; appears after admin <strong>Approve</strong></td></tr>
+<tr><td>You might also like</td><td>Related products</td></tr>
+<tr><td>Recently viewed</td><td>Local browser history of PDPs</td></tr>
+<tr><td>Mobile sticky bar</td><td>Price + Add to bag</td></tr>
+</tbody></table>
+<p><strong>Admin:</strong> Products tab (all fields + flags featured / bestseller / newArrival).</p>
+<hr>
+<h2>6. Search <code>/search?q=…</code></h2>
+<ul><li>Results grid of matching products.</li><li>Same product cards as homepage/PLP.</li></ul>
+<hr>
+<h2>7. Cart</h2>
+<h3>Drawer (from Bag icon)</h3>
+<ul><li>Line items with image, size, qty, price</li><li>Subtotal + free-shipping note</li><li>View bag · Checkout</li></ul>
+<h3>Cart page <code>/cart</code></h3>
+<ul><li>Full cart edit</li><li>Coupon code field</li><li>Totals (subtotal, discount, shipping, tax)</li><li>Continue to checkout</li></ul>
+<p><strong>Admin coupons</strong> power discount / free shipping rules.</p>
+<hr>
+<h2>8. Checkout <code>/checkout</code></h2>
+<p>One-page checkout with sticky summary.</p>
+<table><thead><tr><th>Section</th><th>Fields / options</th></tr></thead><tbody>
+<tr><td>Contact &amp; delivery</td><td>Name, email, phone, pincode, address lines, city, state</td></tr>
+<tr><td>Payment</td><td>Test payment (dev) · Partial COD · Razorpay (needs live keys)</td></tr>
+<tr><td>Samples</td><td>Complimentary sample picker when cart crosses sample threshold</td></tr>
+<tr><td>Summary</td><td>Lines, subtotal, discount, shipping, tax, total</td></tr>
+</tbody></table>
+<p>After success → order confirmation <code>/order/{orderNumber}</code>.</p>
+<p><strong>Admin settings</strong> control: shipping flat, free-ship threshold, tax, COD, sample threshold/allowance.</p>
+<hr>
+<h2>9. Order tracking <code>/track</code></h2>
+<ul><li>Form: order number + phone</li><li>Shows status, tracking, timeline, items</li></ul>
+<p>Also linked from footer <strong>Track order</strong>.</p>
+<hr>
+<h2>10. Account</h2>
+<table><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>/account/login</code></td><td>Email + password login</td></tr>
+<tr><td><code>/account/register</code></td><td>Create customer account</td></tr>
+<tr><td><code>/account</code></td><td>Profile, orders, addresses</td></tr>
+<tr><td><code>/account/wishlist</code></td><td>Saved products</td></tr>
+</tbody></table>
+<hr>
+<h2>11. Content &amp; support pages</h2>
+<table><thead><tr><th>Route</th><th>Content</th></tr></thead><tbody>
+<tr><td><code>/pages/{slug}</code></td><td>Static policies / about from <strong>Admin → Pages</strong></td></tr>
+<tr><td><code>/pages/faq</code></td><td>Accordion from <strong>Admin → FAQs</strong></td></tr>
+<tr><td><code>/contact</code></td><td>Contact form → <strong>Admin → Contact inbox</strong></td></tr>
+</tbody></table>
+<hr>
+<h2>12. Shopper journey (happy path)</h2>
+<ol><li>1. Land on homepage → browse hero / bestsellers  </li><li>2. Open a collection → filter / sort  </li><li>3. Open PDP → pick size → Add to bag  </li><li>4. Cart drawer → apply coupon (optional) → Checkout  </li><li>5. Enter address → choose payment → Place order  </li><li>6. Track order later with order number + phone  </li><li>7. Optionally: wishlist, review, newsletter signup  </li></ol>
+<hr>
+<h2>13. How admin data maps to the website</h2>
+<pre class="note"><code>Brands          →  /brands, brand pages, product “house” name
+Collections     →  /collections/*, homepage tiles, scent family
+Products        →  cards, PDP, search, related
+Banners         →  homepage hero / promo / stories
+Pages + FAQs    →  footer policy &amp; FAQ URLs
+Coupons         →  cart / checkout discounts
+Settings        →  announcement, shipping, tax, COD, samples, testimonials
+Newsletter      →  footer Join list (admin view only)
+Contact inbox   →  /contact submissions (admin view only)
+Orders          →  created by checkout (admin fulfils)
+Reviews         →  written on PDP, shown after Approve</code></pre>
+<hr>
+<h2>14. What the client should review on the live site</h2>
+<p><label><input type="checkbox" disabled > Homepage looks premium; images load; CTAs go to correct collections  </label></p>
+<p><label><input type="checkbox" disabled > Every brand has logo/banner and products  </label></p>
+<p><label><input type="checkbox" disabled > Collection pages have hero image + description  </label></p>
+<p><label><input type="checkbox" disabled > Each product has correct sizes, prices, notes, photos  </label></p>
+<p><label><input type="checkbox" disabled > Gift sets show “In this set” contents  </label></p>
+<p><label><input type="checkbox" disabled > Cart + coupon behave as expected  </label></p>
+<p><label><input type="checkbox" disabled > Checkout totals match Settings (shipping / tax / free ship)  </label></p>
+<p><label><input type="checkbox" disabled > Policies, FAQ, Contact, Track order work from footer  </label></p>
+<p><label><input type="checkbox" disabled > Newsletter signup appears in Admin → Newsletter  </label></p>
+<p><label><input type="checkbox" disabled > Testimonials match Admin → Settings → Notes from customers  </label></p>
+<hr>
+<h2>15. Deferred / not live yet (for client expectations)</h2>
+<p>These were audited on reference sites but are optional / need third-party keys:</p>
+<ul><li>Live Razorpay charges (test mode works without keys for “Test payment”)  </li><li>Shiprocket label purchase  </li><li>SMS OTP login  </li><li>Email / WhatsApp transactional send  </li><li>Direct image file upload (URLs are used today)  </li><li>EMI checkout widgets  </li></ul>
+<hr>
+<p><em>Document version: AROMA LANE website guide — for client walkthrough.</em></p>
+<p class="note"><em>Tip: use “Print / Save as PDF” above to download a PDF for WhatsApp/email.</em></p>
+</div>
+</body>
+</html>
