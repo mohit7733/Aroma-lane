@@ -1,4 +1,4 @@
-const API = process.env.API_URL || 'http://localhost:5000/api';
+const API = process.env.API_URL || 'https://aroma-lane.onrender.com/api';
 
 async function req(path, { method = 'GET', body, token, cartToken } = {}) {
   const headers = { 'Content-Type': 'application/json' };

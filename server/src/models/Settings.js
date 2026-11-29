@@ -18,6 +18,11 @@ const settingsSchema = new mongoose.Schema(
     lowStockThreshold: { type: Number, default: 5 },
     supportEmail: { type: String, default: 'hello@aromalane.com' },
     supportPhone: { type: String, default: '+91 98765 43210' },
+    footerBlurb: { type: String, default: '' },
+    arabicLine: { type: String, default: 'عطور فاخرة' },
+    trustItems: { type: [String], default: undefined },
+    home: { type: mongoose.Schema.Types.Mixed, default: () => ({}) },
+    productPage: { type: mongoose.Schema.Types.Mixed, default: () => ({}) },
     testimonials: [
       {
         name: String,

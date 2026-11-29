@@ -11,7 +11,9 @@ import { Order } from '../models/Order.js';
 import { Page } from '../models/Page.js';
 import { Product } from '../models/Product.js';
 import { Review } from '../models/Review.js';
+import { Menu } from '../models/Menu.js';
 import { Settings, getSettings } from '../models/Settings.js';
+import { publicStore } from '../models/storeContent.js';
 import { Contact, Newsletter } from '../models/Contact.js';
 import { User } from '../models/User.js';
 import { registerUser } from '../services/authService.js';
@@ -220,14 +222,45 @@ router.patch('/reviews/:id', requirePermission('reviews'), asyncHandler(async (r
 }));
 
 router.get('/settings', requirePermission('settings'), asyncHandler(async (_req, res) => {
-  res.json({ settings: await getSettings() });
+  const settings = await getSettings();
+  res.json({ settings, content: publicStore(settings) });
 }));
 
 router.patch('/settings', requirePermission('settings'), asyncHandler(async (req, res) => {
   const settings = await getSettings();
-  Object.assign(settings, req.body);
+  const skip = new Set(['_id', 'id', 'key', '__v', 'createdAt', 'updatedAt']);
+  for (const [key, value] of Object.entries(req.body || {})) {
+    if (skip.has(key)) continue;
+    settings.set(key, value);
+    if (['home', 'productPage', 'trustItems', 'testimonials'].includes(key)) settings.markModified(key);
+  }
   await settings.save();
-  res.json({ settings });
+  res.json({ settings, content: publicStore(settings) });
+}));
+
+router.get('/menus', requirePermission('cms'), asyncHandler(async (_req, res) => {
+  const menus = await Menu.find({ key: { $in: ['header', 'footer'] } });
+  res.json({
+    header: menus.find((m) => m.key === 'header')?.items || [],
+    footer: menus.find((m) => m.key === 'footer')?.items || [],
+  });
+}));
+
+router.put('/menus/:key', requirePermission('cms'), asyncHandler(async (req, res) => {
+  if (!['header', 'footer'].includes(req.params.key)) throw new AppError('Unknown menu');
+  const items = (Array.isArray(req.body.items) ? req.body.items : []).map((item) => ({
+    label: String(item.label || '').trim(),
+    href: String(item.href || '').trim(),
+    children: (item.children || [])
+      .map((child) => ({ label: String(child.label || '').trim(), href: String(child.href || '').trim() }))
+      .filter((child) => child.label && child.href),
+  })).filter((item) => item.label && item.href);
+  const menu = await Menu.findOneAndUpdate(
+    { key: req.params.key },
+    { key: req.params.key, items },
+    { upsert: true, new: true }
+  );
+  res.json({ items: menu.items });
 }));
 
 router.get('/newsletter', requirePermission('cms'), asyncHandler(async (_req, res) => {

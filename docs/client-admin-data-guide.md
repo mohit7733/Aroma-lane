@@ -1,5 +1,9 @@
 # AROMA LANE — Admin data guide (for client fill)
 
+The short guide book is inside the admin under **Guide book**, and as a printable page at `/admin-guidebook.html`.
+
+Shop sentences, the header menu, the footer, and the product-page promises are edited under **Words & menus**. They are no longer fixed in the website code.
+
 Use this document to enter **real brand data** into the admin panel the same way the demo catalog is structured.
 
 | Item | Value |

@@ -9,6 +9,7 @@ import { Page } from '../models/Page.js';
 import { Faq } from '../models/Faq.js';
 import { Contact, Newsletter } from '../models/Contact.js';
 import { getSettings } from '../models/Settings.js';
+import { publicStore } from '../models/storeContent.js';
 import { requireAuth, optionalAuth } from '../middleware/auth.js';
 import { queryProducts, serializeProduct } from '../services/productQuery.js';
 import { asyncHandler, AppError } from '../utils/asyncHandler.js';
@@ -40,10 +41,7 @@ router.get('/cms/home', asyncHandler(async (_req, res) => {
     Product.find({ status: 'active', gender: 'men' }).populate('brand', 'name slug').sort('-ratingCount').limit(4),
     Brand.find({ status: 'active' }).sort('sort').limit(12),
     Collection.find({ status: 'active', featured: true }).sort('sort').limit(10),
-    Collection.find({
-      status: 'active',
-      slug: { $in: ['woody', 'floral', 'aquatic', 'gourmand', 'middle-eastern', 'unisex'] },
-    }).sort('sort'),
+    Collection.find({ status: 'active', kind: 'family' }).sort('sort name'),
     Banner.find({ active: true, placement: 'story' }).sort('sort'),
   ]);
 
@@ -66,7 +64,12 @@ router.get('/cms/home', asyncHandler(async (_req, res) => {
     forHer: forHer.map((p) => serializeProduct(p)),
     forHim: forHim.map((p) => serializeProduct(p)),
     testimonials: settings.testimonials,
+    content: publicStore(settings),
   });
+}));
+
+router.get('/cms/store', asyncHandler(async (_req, res) => {
+  res.json({ store: publicStore(await getSettings()) });
 }));
 
 router.get('/menus', asyncHandler(async (_req, res) => {

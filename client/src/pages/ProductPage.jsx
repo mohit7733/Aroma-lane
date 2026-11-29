@@ -7,6 +7,7 @@ import Seo from '../components/Seo';
 import { Button, Spinner } from '../components/ui';
 import { addToCart } from '../store/cartSlice';
 import { openCart, showToast } from '../store/uiSlice';
+import { useSiteContent } from '../lib/siteContent';
 
 function pushRecent(slug) {
   const key = 'al_recent';
@@ -18,6 +19,8 @@ export default function ProductPage() {
   const { slug } = useParams();
   const dispatch = useDispatch();
   const user = useSelector((s) => s.auth.user);
+  const site = useSiteContent();
+  const pageCopy = site?.productPage;
   const [product, setProduct] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [sku, setSku] = useState('');
@@ -30,6 +33,8 @@ export default function ProductPage() {
   useEffect(() => {
     api.get(`/products/${slug}`).then((r) => {
       setProduct(r.data.product);
+      setImg(0);
+      setTab('description');
       const first = r.data.product.variants.find((v) => v.stock > 0) || r.data.product.variants[0];
       setSku(first?.sku || '');
       pushRecent(slug);
@@ -58,6 +63,9 @@ export default function ProductPage() {
   }, [slug]);
 
   const variant = useMemo(() => product?.variants.find((v) => v.sku === sku), [product, sku]);
+  const off = variant?.mrp > variant?.price ? Math.round(((variant.mrp - variant.price) / variant.mrp) * 100) : 0;
+  const crumb = product?.collections?.[0];
+  const extras = (product?.related || []).slice(0, 2);
 
   if (!product) return <Spinner />;
 
@@ -99,7 +107,7 @@ export default function ProductPage() {
   }
 
   return (
-    <div className="container-pad py-10">
+    <div>
       <Seo
         title={product.name}
         description={product.description?.slice(0, 155)}
@@ -117,141 +125,317 @@ export default function ProductPage() {
         }}
       />
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <section className="border-b border-[#e6d8c2] bg-[#fbf7f1]">
+      <div className="container-pad py-8 lg:py-10">
+      <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+        <Link to="/" className="hover:text-text">Home</Link>
+        <span>/</span>
+        {crumb?.slug && (
+          <>
+            <Link to={`/collections/${crumb.slug}`} className="hover:text-text">{crumb.name}</Link>
+            <span>/</span>
+          </>
+        )}
+        <span className="text-text">{product.name}</span>
+      </nav>
+
+      <div className="grid items-start gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
         <div>
-          <div className="overflow-hidden bg-[#efe8dc]">
+          <div className="lg:sticky lg:top-[4.5rem] lg:z-10">
+          <div className="relative bg-[#f3f1ee]">
             <img
               src={product.images[img]?.url}
-              alt={product.name}
-              className="aspect-[4/5] w-full object-cover"
+              alt={product.images[img]?.alt || product.name}
+              className="aspect-[5/4] w-full object-cover"
             />
-          </div>
-          <div className="mt-3 flex gap-2">
-            {product.images.map((image, i) => (
-              <button key={i} onClick={() => setImg(i)} className={`h-20 w-16 overflow-hidden border ${img === i ? 'border-secondary' : 'border-transparent'}`}>
-                <img src={image.url} alt="" className="h-full w-full object-cover" />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-secondary">
-            <Link to={`/brands/${product.brand?.slug}`}>{product.brand?.name}</Link>
-          </p>
-          <h1 className="mt-2 font-display text-4xl md:text-5xl">{product.name}</h1>
-          <p className="mt-2 text-sm text-muted">
-            ★ {Number(product.ratingAvg).toFixed(1)} · {product.ratingCount} reviews
-          </p>
-          <div className="mt-4 flex flex-wrap items-baseline gap-3">
-            <span className="text-2xl font-medium">{inr(variant?.price)}</span>
-            {variant?.mrp > variant?.price && (
+            {off > 0 && (
+              <span className="absolute bottom-4 left-4 bg-[#c4a574] px-2 py-1 text-[11px] font-medium text-white">
+                {off}% off
+              </span>
+            )}
+            {product.images.length > 1 && (
               <>
-                <span className="text-muted line-through">{inr(variant.mrp)}</span>
-                <span className="text-sm text-accent">
-                  {Math.round(((variant.mrp - variant.price) / variant.mrp) * 100)}% off
-                </span>
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={() => setImg((i) => (i - 1 + product.images.length) % product.images.length)}
+                  className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-lg shadow"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={() => setImg((i) => (i + 1) % product.images.length)}
+                  className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-lg shadow"
+                >
+                  ›
+                </button>
               </>
             )}
           </div>
-          <p className="mt-2 text-sm text-muted">
-            {product.concentration} · {product.gender} · Inclusive of taxes
-          </p>
-
-          <div className="mt-8">
-            <p className="mb-3 text-xs uppercase tracking-[0.16em]">Size</p>
-            <div className="flex flex-wrap gap-2">
-              {product.variants.map((v) => (
+          {product.images.length > 0 && (
+            <div className="mt-3 flex gap-2">
+              {product.images.map((image, i) => (
                 <button
-                  key={v.sku}
-                  disabled={v.stock < 1}
-                  onClick={() => setSku(v.sku)}
-                  className={`border px-3 py-2 text-sm ${sku === v.sku ? 'border-primary bg-primary text-white' : 'border-border'} disabled:opacity-40`}
+                  key={image.url || i}
+                  type="button"
+                  onClick={() => setImg(i)}
+                  className={`h-[72px] w-[72px] overflow-hidden border bg-white ${img === i ? 'border-[#c4a574]' : 'border-[#e7e1d8]'}`}
                 >
-                  {v.sizeLabel}
-                  <span className="ml-2 text-xs opacity-70">{inr(v.price)}</span>
+                  <img src={image.url} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
-            {variant?.stock < 1 && <p className="mt-2 text-sm text-accent">Sold out</p>}
+          )}
           </div>
+        </div>
 
-          <div className="mt-6 flex items-center gap-3">
-            <div className="flex items-center border border-border">
-              <button className="px-3 py-2" onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
-              <span className="px-3">{qty}</span>
-              <button className="px-3 py-2" onClick={() => setQty((q) => q + 1)}>+</button>
-            </div>
-            <Button onClick={() => add(false)} disabled={!variant || variant.stock < 1}>
-              Add to bag
-            </Button>
-            <Button variant="secondary" onClick={() => add(true)} disabled={!variant || variant.stock < 1}>
-              Buy now
-            </Button>
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-secondary">
+            <Link to={`/brands/${product.brand?.slug}`}>{product.brand?.name}</Link>
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold uppercase tracking-[0.04em] text-[#1c1a17] md:text-[28px]">
+            {product.name}
+          </h1>
+          <div className="mt-3 flex items-center gap-3">
+            <span className="text-[26px] font-medium">{inr(variant?.price)}</span>
+            {variant?.mrp > variant?.price && (
+              <span className="text-lg text-[#b0a79c] line-through">{inr(variant.mrp)}</span>
+            )}
+            <button
+              type="button"
+              aria-label="Copy product link"
+              className="ml-auto text-muted hover:text-text"
+              onClick={() => {
+                navigator.clipboard?.writeText(window.location.href);
+                dispatch(showToast('Link copied'));
+              }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <circle cx="18" cy="5" r="2.2" />
+                <circle cx="6" cy="12" r="2.2" />
+                <circle cx="18" cy="19" r="2.2" />
+                <path d="m8 11 8-5M8 13l8 5" />
+              </svg>
+            </button>
           </div>
-          <button className="mt-4 text-sm text-secondary" onClick={toggleWishlist}>
-            ♥ Wishlist
-          </button>
+          <p className="mt-1 text-xs text-muted">
+            ★ {Number(product.ratingAvg).toFixed(1)} · {product.ratingCount} reviews · Inclusive of taxes
+          </p>
 
-          <div className="mt-6 grid gap-2 border border-border bg-surface p-4 text-xs text-muted sm:grid-cols-3">
-            <p><span className="font-medium text-text">Free shipping</span> above ₹999</p>
-            <p><span className="font-medium text-text">Partial COD</span> available at checkout</p>
-            <p><span className="font-medium text-text">Authentic</span> sealed bottles &amp; honest decants</p>
-          </div>
+          {/* <div className="mt-5 flex flex-wrap gap-2">
+            {[
+              ['description', 'What is this product?'],
+              ['notes', 'How does it smell?'],
+              ['decants', 'What are decants?'],
+            ].map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  setTab(id);
+                  document.getElementById('product-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="rounded-full border border-[#e4ddd2] px-3 py-1.5 text-xs text-[#3a322b] hover:border-[#c4a574]"
+              >
+                {label}
+              </button>
+            ))}
+          </div> */}
 
-          {product.bundleItems?.length > 0 && (
-            <div className="mt-6 border border-border bg-surface p-4">
-              <h3 className="text-xs uppercase tracking-[0.16em] text-secondary">In this set</h3>
-              <ul className="mt-3 space-y-2 text-sm">
-                {product.bundleItems.map((item, i) => (
-                  <li key={i} className="flex justify-between gap-3">
-                    <span>{item.name}</span>
-                    <span className="text-muted">{item.sizeLabel}</span>
-                  </li>
+          {product.variants.length > 1 && (
+            <div className="mt-5">
+              <p className="mb-2 text-[11px] uppercase tracking-[0.16em] text-muted">Size</p>
+              <div className="flex flex-wrap gap-2">
+                {product.variants.map((v) => (
+                  <button
+                    key={v.sku}
+                    type="button"
+                    disabled={v.stock < 1}
+                    onClick={() => setSku(v.sku)}
+                    className={`border px-3 py-2 text-sm ${sku === v.sku ? 'border-[#1c1a17] bg-[#1c1a17] text-white' : 'border-[#e4ddd2] bg-white'} disabled:opacity-40`}
+                  >
+                    {v.sizeLabel}
+                    <span className="ml-2 text-xs opacity-70">{inr(v.price)}</span>
+                  </button>
                 ))}
-              </ul>
+              </div>
+            </div>
+          )}
+          {variant?.stock < 1 && <p className="mt-2 text-sm text-accent">Sold out</p>}
+
+          <div className="mt-5 flex items-center gap-3">
+            <div className="flex h-12 items-center border border-[#e4ddd2] bg-white">
+              <button type="button" className="px-3 text-lg" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">−</button>
+              <span className="min-w-8 text-center text-sm">{qty}</span>
+              <button type="button" className="px-3 text-lg" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity">+</button>
+            </div>
+            <button
+              type="button"
+              onClick={() => add(false)}
+              disabled={!variant || variant.stock < 1}
+              className="h-12 flex-1 bg-[#c4a574] text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#b8965f] disabled:opacity-50"
+            >
+              Add to cart
+            </button>
+          </div>
+          <div className="mt-3 flex items-center justify-between text-sm">
+            <button type="button" className="text-secondary" onClick={toggleWishlist}>Save to wishlist</button>
+            <button type="button" className="uppercase tracking-[0.14em] text-[#1c1a17]" onClick={() => add(true)} disabled={!variant || variant.stock < 1}>
+              Buy now
+            </button>
+          </div>
+
+          {extras.length > 0 && (
+            <div className="mt-6 border border-[#e7e1d8] bg-white p-4">
+              <p className="text-center text-[11px] font-semibold uppercase tracking-[0.18em]">Complete your order</p>
+              <div className={`mt-4 grid gap-4 ${extras.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+                {extras.map((item) => (
+                  <div key={item.id || item.slug} className="flex gap-3">
+                    <img src={item.images?.[0]?.url} alt="" className="h-16 w-16 bg-[#f3f1ee] object-cover" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{item.name}</p>
+                      <p className="mt-0.5 text-sm">{inr(item.fromPrice)}</p>
+                      <Link to={`/products/${item.slug}`} className="mt-1 inline-block text-[11px] font-semibold uppercase tracking-[0.12em] text-secondary">
+                        Shop now
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
-          <div className="mt-8 grid grid-cols-3 gap-3 border border-border p-4 text-center text-xs">
-            <div>
-              <p className="font-medium">Longevity</p>
-              <p className="mt-1 text-muted">{product.longevity || '—'}</p>
-            </div>
-            <div>
-              <p className="font-medium">Sillage</p>
-              <p className="mt-1 text-muted">{product.sillage || '—'}</p>
-            </div>
-            <div>
-              <p className="font-medium">Family</p>
-              <p className="mt-1 text-muted">{product.fragranceFamily || '—'}</p>
-            </div>
+          <p className="mt-4 text-center text-[11px] uppercase tracking-[0.14em] text-muted">
+            {pageCopy?.checkoutNote || 'Secure checkout · UPI · Cards · Netbanking'}
+          </p>
+
+          <div className="mt-4 border border-[#e7e1d8] bg-[#fbf9f6] p-4">
+            <p className="text-sm font-semibold">{pageCopy?.authenticityTitle || '100% Authentic — Guaranteed'}</p>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              {pageCopy?.authenticityBody ||
+                'Retail bottles are sealed. Decants are poured from authentic bottles. Every order is checked before it leaves the atelier.'}
+            </p>
+          </div>
+
+          <div className="mt-4 grid grid-cols-3 border border-[#e7e1d8] bg-white">
+            {(pageCopy?.assurances || [
+              { kicker: 'Payment', title: 'Partial COD', detail: 'Advance now, balance on delivery' },
+              { kicker: 'Delivery', title: 'Fast dispatch', detail: 'Free shipping above ₹999' },
+              { kicker: 'Assurance', title: '100% authentic', detail: 'Sealed bottles and honest decants' },
+            ]).map((item, i) => (
+              <div key={item.kicker || i} className={`px-3 py-4 text-center ${i ? 'border-l border-[#e7e1d8]' : ''}`}>
+                <p className="text-[10px] uppercase tracking-[0.16em] text-secondary">{item.kicker}</p>
+                <p className="mt-1 text-xs font-semibold">{item.title}</p>
+                <p className="mt-1 text-[11px] leading-snug text-muted">{item.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
+      </div>
+      </section>
 
-      <div className="mt-12">
-        <div className="flex gap-6 border-b border-border text-sm">
-          {['description', 'notes', 'reviews'].map((t) => (
+      <section id="product-details" className="scroll-mt-24 border-y border-[#e6d8c2] bg-[#efe2cc]">
+      <div className="container-pad py-12 lg:py-16">
+        <div className="flex flex-wrap gap-x-8 gap-y-3 border-b border-[#e7e1d8] text-[12px] font-semibold uppercase tracking-[0.14em]">
+          {[
+            ['description', 'Product description'],
+            ['notes', 'Scent notes'],
+            ['returns', 'Return & refund'],
+            ['decants', 'About decants'],
+            ['reviews', 'Reviews'],
+          ].map(([id, label]) => (
             <button
-              key={t}
-              className={`pb-3 capitalize ${tab === t ? 'border-b-2 border-primary' : 'text-muted'}`}
-              onClick={() => setTab(t)}
+              key={id}
+              type="button"
+              className={`pb-3 ${tab === id ? 'border-b-2 border-[#c4a574] text-[#c4a574]' : 'text-[#8a8178]'}`}
+              onClick={() => setTab(id)}
             >
-              {t}
+              {label}
             </button>
           ))}
         </div>
-        <div className="py-6">
-          {tab === 'description' && <p className="max-w-3xl leading-relaxed text-muted">{product.description}</p>}
+        <div className="py-8">
+          {tab === 'description' && (
+            <div className="grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <h2 className="text-sm font-semibold uppercase tracking-[0.16em]">About this product</h2>
+                <p className="mt-4 max-w-xl text-sm leading-7 text-[#4c453e]">{product.description}</p>
+                {product.bundleItems?.length > 0 && (
+                  <ul className="mt-5 space-y-2 text-sm">
+                    {product.bundleItems.map((item, i) => (
+                      <li key={i} className="flex justify-between gap-3 border-b border-[#efe8dc] py-2">
+                        <span>{item.name}</span>
+                        <span className="text-muted">{item.sizeLabel}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-6 grid grid-cols-3 gap-3 text-center text-xs">
+                  {[
+                    ['Longevity', product.longevity],
+                    ['Sillage', product.sillage],
+                    ['Family', product.fragranceFamily],
+                  ].map(([label, value]) => (
+                    <div key={label} className="border border-[#e7e1d8] bg-white px-2 py-3">
+                      <p className="text-[10px] uppercase tracking-[0.14em] text-muted">{label}</p>
+                      <p className="mt-1 font-medium">{value || '—'}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <img src={product.images[0]?.url} alt="" className="aspect-[4/3] w-full object-cover" />
+            </div>
+          )}
           {tab === 'notes' && (
             <div className="grid gap-4 md:grid-cols-3">
               {['top', 'heart', 'base'].map((k) => (
-                <div key={k} className="border border-border bg-surface p-4">
-                  <h4 className="text-xs uppercase tracking-[0.16em] text-secondary">{k}</h4>
-                  <p className="mt-2">{(product.notes?.[k] || []).join(', ') || '—'}</p>
+                <div key={k} className="border border-[#e7e1d8] bg-white p-5">
+                  <h4 className="text-[11px] uppercase tracking-[0.16em] text-secondary">{k}</h4>
+                  <p className="mt-3 text-sm leading-6">{(product.notes?.[k] || []).join(', ') || '—'}</p>
                 </div>
               ))}
+            </div>
+          )}
+          {tab === 'returns' && (
+            <div className="max-w-2xl text-sm leading-7 text-[#4c453e]">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-text">{pageCopy?.returnsTitle || 'Return & refund'}</h2>
+              <p className="mt-4">
+                {pageCopy?.returnsBody ||
+                  'Unopened sealed bottles can be returned within 7 days of delivery. Decants and samples are made to order and are not returnable once shipped. Refunds go back to the original payment method after we receive the parcel.'}
+              </p>
+              <Link to={pageCopy?.returnsHref || '/pages/return-refund-policy'} className="mt-4 inline-block text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary">
+                Read the full policy
+              </Link>
+            </div>
+          )}
+          {tab === 'decants' && (
+            <div>
+              <div className="grid items-center gap-10 lg:grid-cols-2">
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-[0.16em]">{pageCopy?.decantsTitle || 'What are decants?'}</h2>
+                  <p className="mt-4 max-w-xl text-sm leading-7 text-[#4c453e]">
+                    {pageCopy?.decantsBody ||
+                      'Decants are small pours taken from authentic full bottles. They let you wear a fragrance on skin before you commit to a larger size, and they pack easily for travel.'}
+                  </p>
+                </div>
+                <img src={product.images[img]?.url} alt="" className="aspect-[4/3] w-full object-cover" />
+              </div>
+              <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                {(pageCopy?.decantPoints || [
+                  { title: 'Test first', body: 'Wear the scent before you buy a full bottle.' },
+                  { title: 'Travel friendly', body: 'Easy to carry in a bag or on a flight.' },
+                  { title: 'Vibe check', body: 'Switch scents to match the evening.' },
+                  { title: 'Spend less', body: 'Try a luxury perfume without the full-bottle price.' },
+                ]).map((point) => (
+                  <div key={point.title}>
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em]">{point.title}</p>
+                    <p className="mt-2 text-sm leading-6 text-muted">{point.body}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
           {tab === 'reviews' && (
@@ -307,25 +491,30 @@ export default function ProductPage() {
           )}
         </div>
       </div>
+      </section>
 
       {product.related?.length > 0 && (
-        <section className="mt-10">
+        <section className="bg-[#f7f2e8]">
+          <div className="container-pad py-12 lg:py-16">
           <h2 className="mb-6 font-display text-3xl">You might also like</h2>
           <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
             {product.related.map((p) => (
               <ProductCard key={p.id || p._id} product={p} />
             ))}
           </div>
+          </div>
         </section>
       )}
 
       {recent.length > 0 && (
-        <section className="mt-10 pb-20 md:pb-0">
+        <section className="bg-[#e6d7bc]">
+          <div className="container-pad py-12 pb-24 lg:py-16 lg:pb-16">
           <h2 className="mb-6 font-display text-3xl">Recently viewed</h2>
           <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
             {recent.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
+          </div>
           </div>
         </section>
       )}

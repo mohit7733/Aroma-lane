@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://localhost:5000/api/sitemap.xml
+Sitemap: https://aroma-lane.onrender.com/api/sitemap.xml

@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #111111;
-  --color-secondary: #a68456;
-  --color-background: #f6f3ee;
-  --color-surface: #fffdf9;
-  --color-text: #1c1a17;
-  --color-muted: #6b645c;
+  --color-primary: #12100e;
+  --color-secondary: #c6a15b;
+  --color-background: #f4efe6;
+  --color-surface: #fbf7f1;
+  --color-text: #1a1612;
+  --color-muted: #6f675c;
   --color-accent: #8c1d18;
-  --color-border: #e4ddd2;
+  --color-border: #e6d8c2;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Outfit", system-ui, sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
 }
 
 @theme {
@@ -24,6 +25,7 @@
   --color-border: var(--color-border);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
+  --font-arabic: var(--font-arabic);
 }
 
 * {
@@ -38,9 +40,11 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--color-text);
-  background:
-    radial-gradient(circle at top left, rgba(166, 132, 86, 0.12), transparent 34%),
-    linear-gradient(180deg, #f8f5ef 0%, var(--color-background) 40%, #f3eee6 100%);
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(ellipse at top, rgba(198, 161, 91, 0.22), transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-width='0.7' opacity='0.25'%3E%3Crect x='30' y='30' width='24' height='24'/%3E%3Crect x='30' y='30' width='24' height='24' transform='rotate(45 42 42)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 84px 84px;
   min-height: 100vh;
 }
 
@@ -50,6 +54,11 @@ h3,
 .font-display {
   font-family: var(--font-display);
   letter-spacing: 0.02em;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
 }
 
 a {
@@ -70,7 +79,7 @@ textarea {
 }
 
 ::selection {
-  background: rgba(166, 132, 86, 0.28);
+  background: rgba(198, 161, 91, 0.35);
 }
 
 .container-pad {

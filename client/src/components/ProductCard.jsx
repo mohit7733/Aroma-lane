@@ -32,18 +32,23 @@ export default function ProductCard({ product }) {
   }
 
   return (
-    <article className="group">
-      <div className="relative overflow-hidden bg-[#efe8dc]">
-        <Link to={`/products/${product.slug}`} className="block aspect-[4/5]">
+    <article className="group flex h-full flex-col bg-[#faf6f1] px-3 pb-6 pt-3 text-center text-[#1c1a17]">
+      <div className="relative bg-[#f3ece3] p-2.5">
+        <span aria-hidden className="pointer-events-none absolute left-1.5 top-1.5 h-3.5 w-3.5 border-l border-t border-[#b8956a]" />
+        <span aria-hidden className="pointer-events-none absolute right-1.5 top-1.5 h-3.5 w-3.5 border-r border-t border-[#b8956a]" />
+        <span aria-hidden className="pointer-events-none absolute bottom-1.5 left-1.5 h-3.5 w-3.5 border-b border-l border-[#b8956a]" />
+        <span aria-hidden className="pointer-events-none absolute bottom-1.5 right-1.5 h-3.5 w-3.5 border-b border-r border-[#b8956a]" />
+
+        <Link to={`/products/${product.slug}`} className="relative block overflow-hidden">
           {product.images?.[0]?.url ? (
             <img
               src={product.images[0].url}
               alt={product.name}
-              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+              className="aspect-[3/4] w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]"
               loading="lazy"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-xs uppercase tracking-[0.14em] text-muted">
+            <div className="flex aspect-[3/4] items-center justify-center text-[10px] uppercase tracking-[0.22em] !text-[#8a8178]">
               No image
             </div>
           )}
@@ -51,63 +56,59 @@ export default function ProductCard({ product }) {
             <img
               src={secondary}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-700 ease-out group-hover:opacity-100"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-[1200ms] group-hover:opacity-100"
               loading="lazy"
             />
           )}
+          <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
+            {product.discountPercent > 0 && <Badge>{product.discountPercent}% off</Badge>}
+            {product.newArrival && <Badge tone="soft">New</Badge>}
+            {product.bestseller && <Badge tone="dark">Bestseller</Badge>}
+            {!product.inStock && <Badge tone="dark">Sold out</Badge>}
+          </div>
         </Link>
+      </div>
 
-        {/* Soft vignette so actions stay readable */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-black/45 via-black/10 to-transparent opacity-80 transition duration-500 group-hover:opacity-100 max-md:opacity-100"
-        />
+      <div className="flex flex-1 flex-col items-center px-2 pt-5">
+        <p className="text-[10px] uppercase tracking-[0.34em] !text-[#a68456]">
+          {product.brand?.name}
+        </p>
+        <Link
+          to={`/products/${product.slug}`}
+          className="mt-2 font-display text-[1.65rem] leading-none !text-[#1c1a17] transition duration-300 group-hover:!text-[#8d7344]"
+        >
+          {product.name}
+        </Link>
+        <span aria-hidden className="mt-3 h-px w-10 bg-[#c4a574]" />
+        <p className="mt-3 text-sm tracking-wide">
+          <span className="!text-[#1c1a17]">{inr(product.fromPrice)}</span>
+          {product.fromMrp > product.fromPrice && (
+            <span className="ml-2 text-xs !text-[#a3988c] line-through">{inr(product.fromMrp)}</span>
+          )}
+        </p>
+        {product.ratingCount > 0 && (
+          <p className="mt-1.5 text-[11px] tracking-[0.12em] !text-[#8a8178]">
+            <span className="!text-[#c4a574]">✦</span> {Number(product.ratingAvg).toFixed(1)} · {product.ratingCount} reviews
+          </p>
+        )}
 
-        <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col gap-1">
-          {product.discountPercent > 0 && <Badge>{product.discountPercent}% off</Badge>}
-          {product.newArrival && <Badge tone="soft">New</Badge>}
-          {product.bestseller && <Badge tone="dark">Bestseller</Badge>}
-          {!product.inStock && <Badge tone="dark">Sold out</Badge>}
-        </div>
-
-        <div className="product-card-actions absolute inset-x-3 bottom-3 z-20 flex gap-px overflow-hidden border border-white/25 bg-white/10 shadow-[0_8px_28px_rgba(0,0,0,0.22)] backdrop-blur-md translate-y-3 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 max-md:translate-y-0 max-md:opacity-100">
+        <div className="mt-auto flex items-center justify-center gap-4 pt-4">
           <button
             type="button"
             onClick={quickAdd}
             disabled={!product.inStock}
-            className="relative flex-[1.85] overflow-hidden bg-[#111]/92 py-[11px] text-center text-[10px] font-medium uppercase tracking-[0.24em] !text-white transition duration-300 hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-45"
+            className="whitespace-nowrap rounded-full border border-[#c4a574] bg-transparent px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] !text-[#1c1a17] transition duration-300 hover:border-[#1c1a17] hover:bg-[#1c1a17] hover:!text-[#faf6f1] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <span className="relative z-10">Quick add</span>
+            Add to bag
           </button>
           <button
             type="button"
             onClick={openQuickView}
-            className="flex-1 bg-[#fffdf9]/92 py-[11px] text-center text-[10px] font-medium uppercase tracking-[0.24em] !text-[#111] transition duration-300 hover:bg-secondary hover:!text-white"
+            className="text-[10px] uppercase tracking-[0.14em] !text-[#8d7344] transition hover:underline hover:underline-offset-4"
           >
             View
           </button>
         </div>
-      </div>
-
-      <div className="pt-4">
-        <p className="text-[10px] uppercase tracking-[0.22em] text-secondary/80">{product.brand?.name}</p>
-        <Link
-          to={`/products/${product.slug}`}
-          className="mt-1.5 block font-display text-lg leading-snug tracking-[0.01em] transition group-hover:text-secondary"
-        >
-          {product.name}
-        </Link>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="text-sm font-medium tracking-wide">{inr(product.fromPrice)}</span>
-          {product.fromMrp > product.fromPrice && (
-            <span className="text-xs text-muted line-through">{inr(product.fromMrp)}</span>
-          )}
-        </div>
-        {product.ratingCount > 0 && (
-          <p className="mt-1.5 text-[11px] tracking-wide text-muted">
-            ★ {Number(product.ratingAvg).toFixed(1)} · {product.ratingCount}
-          </p>
-        )}
       </div>
     </article>
   );

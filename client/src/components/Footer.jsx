@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../lib/api';
 import { Button, Input } from './ui';
+import { ArabDivider } from './Arabesque';
+import { useSiteContent } from '../lib/siteContent';
 
 export default function Footer() {
+  const site = useSiteContent();
   const [links, setLinks] = useState([]);
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState('');
@@ -24,13 +27,22 @@ export default function Footer() {
   }
 
   return (
-    <footer className="border-t border-border bg-[#171412] text-[#f4efe7]">
+    <footer className="border-t-2 border-[#c6a15b] bg-[#0e0c0a] text-[#f6f1e7]">
       <div className="container-pad grid gap-12 py-16 md:grid-cols-[1.35fr_1fr_1fr]">
         <div>
           <img src="/logo.png" alt="" className="mb-5 h-14 w-14 invert" />
-          <h3 className="font-display text-3xl tracking-[0.22em]">AROMA LANE</h3>
+          <h3 className="font-display text-3xl tracking-[0.22em]">{site?.storeName || 'AROMA LANE'}</h3>
+          {(site?.arabicLine || 'عطور فاخرة') && (
+            <p className="mt-1">
+              <span className="font-arabic inline-block text-xl leading-none text-[#e4c98a]" dir="rtl" lang="ar">
+                {site?.arabicLine || 'عطور فاخرة'}
+              </span>
+            </p>
+          )}
+          <ArabDivider className="mt-4" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
-            Premium perfumes, honest decants, and gift-ready discovery sets — composed for everyday luxury.
+            {site?.footerBlurb ||
+              'Premium perfumes, honest decants, and gift-ready discovery sets — composed for everyday luxury.'}
           </p>
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-secondary">Newsletter</p>
           <form onSubmit={subscribe} className="mt-3 flex max-w-md gap-2">
@@ -58,8 +70,9 @@ export default function Footer() {
         </div>
         <div>
           <h4 className="mb-5 text-[11px] uppercase tracking-[0.22em] text-secondary">Atelier desk</h4>
-          <p className="text-sm text-white/70">hello@aromalane.com</p>
-          <p className="mt-2 text-sm text-white/70">+91 98765 43210</p>
+          <p className="text-sm text-white/70">{site?.supportEmail || 'hello@aromalane.com'}</p>
+          {site?.supportPhone && <p className="mt-2 text-sm text-white/70">{site.supportPhone}</p>}
+          {!site && <p className="mt-2 text-sm text-white/70">+91 98765 43210</p>}
           <div className="mt-6 space-y-2 text-sm">
             <Link to="/track" className="block text-secondary transition hover:text-white">
               Track your order →
@@ -71,7 +84,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-[11px] uppercase tracking-[0.16em] text-white/35">
-        © {new Date().getFullYear()} AROMA LANE · All rights reserved
+        © {new Date().getFullYear()} {site?.storeName || 'AROMA LANE'} · All rights reserved
       </div>
     </footer>
   );

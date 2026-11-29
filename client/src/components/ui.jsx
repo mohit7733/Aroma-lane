@@ -1,10 +1,12 @@
+import { ArabDivider } from './Arabesque';
+
 export function Button({ children, variant = 'primary', className = '', ...props }) {
   const base =
     'inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-medium tracking-wide transition disabled:opacity-50';
   const styles = {
-    primary: 'bg-primary text-white hover:bg-black',
-    secondary: 'bg-secondary text-white hover:brightness-95',
-    outline: 'border border-primary text-primary hover:bg-primary hover:text-white',
+    primary: 'bg-[#12100e] text-[#f6f1e7] hover:bg-[#c6a15b] hover:text-[#12100e]',
+    secondary: 'bg-[#c6a15b] text-[#12100e] hover:bg-[#d4b483]',
+    outline: 'border border-[#c6a15b] text-[#12100e] hover:bg-[#12100e] hover:text-[#f6f1e7]',
     ghost: 'text-primary hover:bg-black/5',
   };
   return (
@@ -56,10 +58,8 @@ export function SectionHeading({ eyebrow, title, subtitle, action, align = 'left
         {eyebrow && (
           <p className="mb-2 text-[11px] uppercase tracking-[0.28em] text-secondary">{eyebrow}</p>
         )}
-        <div
-          className={`mb-4 h-px w-12 origin-left bg-secondary/70 ${align === 'center' ? 'mx-auto' : ''}`}
-          data-lux="rule"
-        />
+        <ArabDivider className={`mb-4 ${align === 'center' ? 'justify-center' : ''}`} />
+        <div className="hidden" data-lux="rule" />
         <h2 className="font-display text-3xl leading-tight md:text-5xl" data-lux="heading">
           {title}
         </h2>

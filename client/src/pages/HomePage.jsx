@@ -7,14 +7,6 @@ import Seo from '../components/Seo';
 import { Button, SectionHeading, Spinner } from '../components/ui';
 import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
 
-const trustItems = [
-  'Authentic sealed bottles',
-  'Honest decants',
-  'Free shipping above ₹999',
-  'Complimentary samples above ₹2,000',
-  'Partial COD available',
-];
-
 export default function HomePage() {
   const rootRef = useRef(null);
   const [data, setData] = useState(null);
@@ -57,6 +49,12 @@ export default function HomePage() {
   const heroes = (data.banners || []).filter((b) => b.placement === 'hero');
   const hero = heroes[slide] || heroes[0];
   const promo = data.banners.find((b) => b.placement === 'promo');
+  const copy = data.content?.home || {};
+  const trustItems = data.content?.trustItems?.length
+    ? data.content.trustItems
+    : ['Authentic sealed bottles', 'Honest decants', 'Free shipping above ₹999'];
+  const shopName = data.content?.storeName || 'AROMA LANE';
+  const arabic = data.content?.arabicLine || 'عطور فاخرة';
   const giftPool = [
     ...(data.giftSets || []),
     ...(data.featured || []),
@@ -89,7 +87,12 @@ export default function HomePage() {
           <ScrollAtmosphere />
           <div className="container-pad relative z-[2] flex min-h-[92vh] flex-col justify-end pb-16 pt-32 md:pb-24">
             <div className="max-w-2xl text-white" data-lux="hero-copy">
-              <p className="mb-4 text-[11px] uppercase tracking-[0.42em] text-secondary">AROMA LANE</p>
+              <p className="mb-2 text-left">
+                <span className="font-arabic inline-block text-3xl leading-none text-[#e4c98a]" dir="rtl" lang="ar">
+                  {arabic}
+                </span>
+              </p>
+              <p className="mb-4 text-[11px] uppercase tracking-[0.42em] text-secondary">{shopName}</p>
               <h1 className="font-display text-5xl leading-[0.95] md:text-7xl lg:text-8xl">{hero.title}</h1>
               <p className="mt-5 max-w-lg text-base text-white/75 md:text-lg">{hero.subtitle}</p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -99,10 +102,10 @@ export default function HomePage() {
                   </Button>
                 </Link>
                 <Link
-                  to="/collections/gift-sets"
+                  to={copy.heroSecondary?.href || '/collections/gift-sets'}
                   className="text-sm uppercase tracking-[0.2em] text-white/80 underline-offset-4 hover:text-white hover:underline"
                 >
-                  Explore gifts
+                  {copy.heroSecondary?.label || 'Explore gifts'}
                 </Link>
               </div>
             </div>
@@ -142,7 +145,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="overflow-hidden border-b border-border bg-[#171412] py-3.5 text-[#f6f1ea]">
+      <section className="overflow-hidden border-y border-[#c6a15b]/50 bg-[#0e0c0a] py-3.5 text-[#f6f1e7]">
         <div className="marquee-track flex w-max gap-14 whitespace-nowrap px-4 text-[11px] uppercase tracking-[0.22em] text-white/70">
           {[...trustItems, ...trustItems].map((item, i) => (
             <span key={i} className="inline-flex items-center gap-14">
@@ -154,12 +157,12 @@ export default function HomePage() {
 
       <section className="container-pad py-16 md:py-24" data-lux="section">
         <SectionHeading
-          eyebrow="Gifting"
-          title="Gifts that smell like celebration"
-          subtitle="Curated discovery sets and ready-to-wrap edits — crafted for evenings, weddings, and first impressions."
+          eyebrow={copy.gifts?.eyebrow || 'Gifting'}
+          title={copy.gifts?.title || 'Gifts that smell like celebration'}
+          subtitle={copy.gifts?.subtitle}
           action={
-            <Link to="/collections/gift-sets" className="text-sm uppercase tracking-[0.16em] text-secondary">
-              View all gifts →
+            <Link to={copy.gifts?.href || '/collections/gift-sets'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+              {copy.gifts?.cta || 'View all gifts →'}
             </Link>
           }
         />
@@ -190,15 +193,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#171412] py-16 text-[#f6f1ea] md:py-24" data-lux="section">
+      <section className="bg-[#0e0c0a] py-16 text-[#f6f1e7] md:py-24" data-lux="section">
         <div className="container-pad">
           <SectionHeading
-            eyebrow="Bestsellers"
-            title="Everyone’s favourite"
-            subtitle="The compositions reordered most — from first spray to dry-down."
+            eyebrow={copy.bestsellers?.eyebrow || 'Bestsellers'}
+            title={copy.bestsellers?.title || 'Everyone’s favourite'}
+            subtitle={copy.bestsellers?.subtitle}
             action={
-              <Link to="/collections/bestsellers" className="text-sm uppercase tracking-[0.16em] text-secondary">
-                View all →
+              <Link to={copy.bestsellers?.href || '/collections/bestsellers'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+                {copy.bestsellers?.cta || 'View all →'}
               </Link>
             }
           />
@@ -217,9 +220,9 @@ export default function HomePage() {
         <section className="container-pad py-16 md:py-24" data-lux="section">
           <SectionHeading
             align="center"
-            eyebrow="The edit"
-            title="Shop by mood"
-            subtitle="Editorial lanes for him, her, and shared signatures."
+            eyebrow={copy.edit?.eyebrow || 'The edit'}
+            title={copy.edit?.title || 'Shop by mood'}
+            subtitle={copy.edit?.subtitle}
           />
           <div className="grid gap-4 md:grid-cols-3" data-lux="stagger">
             {styleTiles.map((c, i) => (
@@ -264,7 +267,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-black/55" />
           <div className="container-pad relative flex min-h-[56vh] items-center py-16">
             <div className="max-w-xl text-white" data-lux="promo-copy">
-              <p className="text-[11px] uppercase tracking-[0.3em] text-secondary">Limited edit</p>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-secondary">{promo.eyebrow || 'Limited edit'}</p>
               <h2 className="mt-3 font-display text-4xl md:text-6xl">{promo.title}</h2>
               <p className="mt-4 text-white/75">{promo.subtitle}</p>
               <Link to={promo.href || '/collections/gift-sets'} className="mt-8 inline-block">
@@ -277,12 +280,13 @@ export default function HomePage() {
         </section>
       )}
 
+      {notes.length > 0 && (
       <section className="container-pad py-16 md:py-24" data-lux="section">
         <SectionHeading
           align="center"
-          eyebrow="Notes"
-          title="Shop by scent family"
-          subtitle="Begin with the note that feels like you — then find the bottle."
+          eyebrow={copy.notes?.eyebrow || 'Notes'}
+          title={copy.notes?.title || 'Shop by scent family'}
+          subtitle={copy.notes?.subtitle}
         />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5" data-lux="stagger">
           {notes.map((c) => (
@@ -314,28 +318,27 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      )}
 
       <section className="border-y border-border bg-surface" data-lux="section">
         <div className="container-pad grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-secondary">Guidance</p>
+            <p className="text-[11px] uppercase tracking-[0.28em] text-secondary">{copy.guidance?.eyebrow || 'Guidance'}</p>
             <div className="mb-4 mt-3 h-px w-12 origin-left bg-secondary/70" data-lux="rule" />
             <h2 className="font-display text-4xl md:text-5xl" data-lux="heading">
-              Not sure where to start?
+              {copy.guidance?.title || 'Not sure where to start?'}
             </h2>
-            <p className="mt-4 max-w-md text-muted">
-              Begin with gender, then lean into a family — woody nights, floral mornings, or aquatic clarity. Or open a discovery set and let the scent choose you.
-            </p>
+            <p className="mt-4 max-w-md text-muted">{copy.guidance?.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/collections/for-her">
-                <Button>For her</Button>
-              </Link>
-              <Link to="/collections/for-him">
-                <Button variant="outline">For him</Button>
-              </Link>
-              <Link to="/collections/decants-minis">
-                <Button variant="ghost">Try decants</Button>
-              </Link>
+              {(copy.guidance?.links || [
+                { label: 'For her', href: '/collections/for-her' },
+                { label: 'For him', href: '/collections/for-him' },
+                { label: 'Try decants', href: '/collections/decants-minis' },
+              ]).map((link, i) => (
+                <Link key={link.href} to={link.href}>
+                  <Button variant={i === 0 ? 'primary' : i === 1 ? 'outline' : 'ghost'}>{link.label}</Button>
+                </Link>
+              ))}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3" data-lux="stagger">
@@ -359,12 +362,12 @@ export default function HomePage() {
 
       <section className="container-pad py-16 md:py-24" data-lux="section">
         <SectionHeading
-          eyebrow="Just in"
-          title="New arrivals"
-          subtitle="Fresh stock on the lane — limited first pours."
+          eyebrow={copy.arrivals?.eyebrow || 'Just in'}
+          title={copy.arrivals?.title || 'New arrivals'}
+          subtitle={copy.arrivals?.subtitle}
           action={
-            <Link to="/collections/new-arrivals" className="text-sm uppercase tracking-[0.16em] text-secondary">
-              View all →
+            <Link to={copy.arrivals?.href || '/collections/new-arrivals'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+              {copy.arrivals?.cta || 'View all →'}
             </Link>
           }
         />
@@ -380,11 +383,11 @@ export default function HomePage() {
           {(data.forHer || []).length > 0 && (
             <div>
               <SectionHeading
-                eyebrow="For her"
-                title="Perfumes for her"
+                eyebrow={copy.forHer?.eyebrow || 'For her'}
+                title={copy.forHer?.title || 'Perfumes for her'}
                 action={
-                  <Link to="/collections/for-her" className="text-sm uppercase tracking-[0.16em] text-secondary">
-                    Shop for her →
+                  <Link to={copy.forHer?.href || '/collections/for-her'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+                    {copy.forHer?.cta || 'Shop for her →'}
                   </Link>
                 }
               />
@@ -398,11 +401,11 @@ export default function HomePage() {
           {(data.forHim || []).length > 0 && (
             <div>
               <SectionHeading
-                eyebrow="For him"
-                title="Perfumes for him"
+                eyebrow={copy.forHim?.eyebrow || 'For him'}
+                title={copy.forHim?.title || 'Perfumes for him'}
                 action={
-                  <Link to="/collections/for-him" className="text-sm uppercase tracking-[0.16em] text-secondary">
-                    Shop for him →
+                  <Link to={copy.forHim?.href || '/collections/for-him'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+                    {copy.forHim?.cta || 'Shop for him →'}
                   </Link>
                 }
               />
@@ -419,12 +422,12 @@ export default function HomePage() {
       <section className="container-pad py-16 md:py-24" data-lux="section">
         <SectionHeading
           align="center"
-          eyebrow="Houses"
-          title="Shop by brand"
-          subtitle="Independent and atelier houses stocked for AROMA LANE."
+          eyebrow={copy.brands?.eyebrow || 'Houses'}
+          title={copy.brands?.title || 'Shop by brand'}
+          subtitle={copy.brands?.subtitle}
           action={
-            <Link to="/brands" className="text-sm uppercase tracking-[0.16em] text-secondary">
-              All brands →
+            <Link to={copy.brands?.href || '/brands'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+              {copy.brands?.cta || 'All brands →'}
             </Link>
           }
         />
@@ -456,9 +459,9 @@ export default function HomePage() {
         <div className="container-pad">
           <SectionHeading
             align="center"
-            eyebrow="Worn & loved"
-            title="Notes from customers"
-            subtitle="Real wear. Real dry-downs. Real orders."
+            eyebrow={copy.quotes?.eyebrow || 'Worn & loved'}
+            title={copy.quotes?.title || 'Notes from customers'}
+            subtitle={copy.quotes?.subtitle}
           />
           <div className="grid gap-5 md:grid-cols-3" data-lux="quotes" style={{ perspective: '900px' }}>
             {(data.testimonials || []).map((t, i) => (

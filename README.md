@@ -16,7 +16,7 @@ npm run dev
 ```
 
 - Storefront: http://localhost:5173  
-- API: http://localhost:5000/api/health  
+- API: https://aroma-lane.onrender.com/api/health  
 - Admin: http://localhost:5173/admin  
 
 If `MONGO_URI` is empty, the API boots an in-memory MongoDB and seeds demo data automatically.

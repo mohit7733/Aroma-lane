@@ -4,26 +4,18 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import api, { inr } from '../../lib/api';
 import { login, logout, bootstrapAuth } from '../../store/authSlice';
 import { Button, Input, Spinner, Textarea } from '../../components/ui';
+import WebsiteAdmin from './WebsiteAdmin';
+import GuideAdmin from './GuideAdmin';
 
 const staffRoles = ['super_admin', 'product_manager', 'order_manager', 'inventory_manager', 'support'];
 
-const nav = [
-  ['', 'Overview'],
-  ['products', 'Products'],
-  ['inventory', 'Inventory'],
-  ['brands', 'Brands'],
-  ['collections', 'Collections'],
-  ['orders', 'Orders'],
-  ['customers', 'Customers'],
-  ['coupons', 'Coupons'],
-  ['reviews', 'Reviews'],
-  ['banners', 'Banners'],
-  ['pages', 'Pages'],
-  ['faqs', 'FAQs'],
-  ['newsletter', 'Newsletter'],
-  ['contacts', 'Contact inbox'],
-  ['staff', 'Staff'],
-  ['settings', 'Settings'],
+const navGroups = [
+  { label: 'Start', items: [['', 'Overview'], ['guide', 'Guide book']] },
+  { label: 'Catalog', items: [['products', 'Products'], ['inventory', 'Stock'], ['brands', 'Brands'], ['collections', 'Collections']] },
+  { label: 'Sales', items: [['orders', 'Orders'], ['customers', 'Customers'], ['coupons', 'Coupons'], ['reviews', 'Reviews']] },
+  { label: 'Website', items: [['website', 'Words & menus'], ['banners', 'Banners'], ['pages', 'Pages'], ['faqs', 'FAQs']] },
+  { label: 'Inbox', items: [['newsletter', 'Newsletter'], ['contacts', 'Messages']] },
+  { label: 'Setup', items: [['settings', 'Shipping & payments'], ['staff', 'Staff']] },
 ];
 
 const placeholderImg =
@@ -97,18 +89,23 @@ function AdminShell() {
               <p className="text-[10px] uppercase tracking-[0.18em] text-secondary">{user.role.replaceAll('_', ' ')}</p>
             </div>
           </div>
-          <nav className="mt-8 min-h-0 flex-1 space-y-0.5 overflow-y-auto text-sm">
-            {nav.map(([path, label]) => (
-              <NavLink
-                key={path}
-                to={`/admin/${path}`}
-                end={path === ''}
-                className={({ isActive }) =>
-                  `block rounded-sm px-3 py-2 ${isActive ? 'bg-secondary text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'}`
-                }
-              >
-                {label}
-              </NavLink>
+          <nav className="mt-8 min-h-0 flex-1 space-y-4 overflow-y-auto text-sm">
+            {navGroups.map((group) => (
+              <div key={group.label}>
+                <p className="px-3 pb-1 text-[10px] uppercase tracking-[0.18em] text-[#c6a15b]">{group.label}</p>
+                {group.items.map(([path, label]) => (
+                  <NavLink
+                    key={path}
+                    to={`/admin/${path}`}
+                    end={path === ''}
+                    className={({ isActive }) =>
+                      `block rounded-sm px-3 py-2 ${isActive ? 'bg-secondary text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'}`
+                    }
+                  >
+                    {label}
+                  </NavLink>
+                ))}
+              </div>
             ))}
           </nav>
           <div className="mt-4 shrink-0 space-y-2 border-t border-white/10 pt-4 text-xs text-white/40">
@@ -1291,7 +1288,6 @@ function SettingsAdmin() {
   if (!settings) return <Spinner />;
 
   const fields = [
-    ['announcement', 'Announcement bar text', 'text'],
     ['shippingFlat', 'Flat shipping (₹)', 'number'],
     ['freeShippingThreshold', 'Free shipping threshold (₹)', 'number'],
     ['taxRate', 'Tax rate (e.g. 0.18)', 'number'],
@@ -1307,9 +1303,22 @@ function SettingsAdmin() {
 
   async function save(e) {
     e.preventDefault();
-    const { data } = await api.patch('/admin/settings', settings);
+    const payload = {
+      shippingFlat: settings.shippingFlat,
+      freeShippingThreshold: settings.freeShippingThreshold,
+      taxRate: settings.taxRate,
+      codAdvance: settings.codAdvance,
+      sampleThreshold: settings.sampleThreshold,
+      sampleAllowance: settings.sampleAllowance,
+      lowStockThreshold: settings.lowStockThreshold,
+      supportEmail: settings.supportEmail,
+      supportPhone: settings.supportPhone,
+      codEnabled: settings.codEnabled,
+      testimonials: settings.testimonials,
+    };
+    const { data } = await api.patch('/admin/settings', payload);
     setSettings(data.settings);
-    setMsg('Settings saved — storefront uses these values immediately');
+    setMsg('Saved. The cart uses these numbers now.');
   }
 
   function updateTestimonial(index, key, value) {
@@ -1318,7 +1327,7 @@ function SettingsAdmin() {
   }
 
   return (
-    <Panel title="Store settings" subtitle="Shipping, tax, COD, samples, support, and homepage testimonials">
+    <Panel title="Shipping & payments" subtitle="These numbers change the cart. Shop sentences, menus, and the announcement bar are under Words & menus.">
       <form onSubmit={save} className="grid max-w-3xl gap-8">
         <div className="grid max-w-xl gap-3">
           {fields.map(([k, label, type]) => (
@@ -1415,6 +1424,8 @@ export default function AdminApp() {
       <Route path="login" element={<AdminLogin />} />
       <Route element={<AdminShell />}>
         <Route index element={<Overview />} />
+        <Route path="guide" element={<GuideAdmin />} />
+        <Route path="website" element={<WebsiteAdmin />} />
         <Route path="products" element={<ProductsAdmin />} />
         <Route path="inventory" element={<InventoryAdmin />} />
         <Route
@@ -1521,6 +1532,7 @@ export default function AdminApp() {
                     { value: 'story', label: 'Story' },
                   ],
                 },
+                { key: 'eyebrow', label: 'Eyebrow (small label)' },
                 { key: 'title', label: 'Title' },
                 { key: 'subtitle', label: 'Subtitle' },
                 { key: 'ctaLabel', label: 'CTA label' },

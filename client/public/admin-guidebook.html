@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AROMA LANE — Admin guide book</title>
+    <style>
+      :root { color-scheme: light; }
+      body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #1a1612; background: #f4efe6; }
+      main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+      h1 { font-weight: 500; letter-spacing: 0.12em; font-size: 2rem; margin: 0; }
+      h2 { font-weight: 500; font-size: 1.45rem; margin: 2rem 0 0.4rem; }
+      p, li { line-height: 1.6; }
+      .gold { color: #8d7344; letter-spacing: 0.18em; font-size: 0.75rem; text-transform: uppercase; }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
+      th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #e6d8c2; padding: 8px 10px 8px 0; }
+      th { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6f675c; }
+      a { color: #8d7344; }
+      code { font-family: Consolas, monospace; font-size: 0.9em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="gold">AROMA LANE</p>
+      <h1>Admin guide book</h1>
+      <p>Use this with the admin panel at <a href="/admin">/admin</a>. Sign in, change something, press Save, then refresh the shop.</p>
+
+      <h2>Where each part of the shop is edited</h2>
+      <table>
+        <tr><th>On the shop</th><th>In the admin</th></tr>
+        <tr><td>Shop name, Arabic line, announcement, footer, gold ticker</td><td>Words & menus → Name & footer</td></tr>
+        <tr><td>Homepage headings and buttons</td><td>Words & menus → Homepage</td></tr>
+        <tr><td>Big photo, middle banner, round stories</td><td>Banners (Hero, Promo, Story)</td></tr>
+        <tr><td>Header and footer links</td><td>Words & menus → Menus</td></tr>
+        <tr><td>Authenticity, promises, returns, decants</td><td>Words & menus → Product page</td></tr>
+        <tr><td>About, shipping, privacy, terms</td><td>Pages</td></tr>
+        <tr><td>Questions on the help page</td><td>FAQs</td></tr>
+        <tr><td>Bottles, prices, sizes, photos</td><td>Products</td></tr>
+        <tr><td>Which row a bottle sits in</td><td>Product ticks and collection kind — see below</td></tr>
+        <tr><td>Shipping, tax, COD, free samples</td><td>Shipping & payments</td></tr>
+        <tr><td>Customer quotes</td><td>Shipping & payments → Notes from customers</td></tr>
+        <tr><td>Discount codes</td><td>Coupons</td></tr>
+        <tr><td>Orders and refunds</td><td>Orders</td></tr>
+        <tr><td>Stock counts</td><td>Stock</td></tr>
+        <tr><td>Reviews</td><td>Reviews — hidden until you press Approve</td></tr>
+      </table>
+
+      <h2>Which products show on the homepage</h2>
+      <ul>
+        <li><b>Bestsellers</b> — tick Bestseller on the product.</li>
+        <li><b>New arrivals</b> — tick New arrival.</li>
+        <li><b>For her / For him</b> — set Gender to women or men.</li>
+        <li><b>Gifts</b> — set Type to gift set.</li>
+        <li><b>Shop by mood</b> — collection ticked Featured on homepage.</li>
+        <li><b>Scent families</b> — collection Kind set to Family. Add Woody, Floral, or any new family this way. No code change.</li>
+        <li><b>Brands</b> — every active brand.</li>
+      </ul>
+
+      <h2>Order of work for a new catalog</h2>
+      <ol>
+        <li>Create brands.</li>
+        <li>Create collections. Mark families as Kind = Family. Mark the mood tiles as Featured.</li>
+        <li>Create products. Attach a brand, collections, image URL, and at least one size with price and stock.</li>
+        <li>Add hero and story banners.</li>
+        <li>Rewrite headings in Words & menus if the default sentences are not yours.</li>
+        <li>Check the top menu links still point at collections you kept.</li>
+      </ol>
+
+      <h2>Links you will type</h2>
+      <p>A collection link looks like <code>/collections/for-her</code>. A page link looks like <code>/pages/about</code>. A brand link looks like <code>/brands/your-brand</code>. The slug is the short name saved on that brand, collection, or page.</p>
+
+      <h2>What stays automatic</h2>
+      <ul>
+        <li>Cart, checkout, coupons, and stock reduction when an order is paid.</li>
+        <li>Search, wishlist, accounts, and order tracking.</li>
+        <li>The gold star pattern and the page layout. Those are the design, not catalog data.</li>
+      </ul>
+    </main>
+  </body>
+</html>
