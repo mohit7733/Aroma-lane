@@ -3,197 +3,253 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Website guide (for client review)</title>
+<title>AROMA LANE — Website guide</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Outfit:wght@400;500;600&display=swap');
 :root { --ink:#1c1a17; --muted:#6b655c; --line:#ddd5c8; --bg:#f6f3ee; --accent:#a68456; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: Outfit, system-ui, sans-serif; color:var(--ink); background:#fff; line-height:1.55; font-size:14px; }
-.wrap { max-width:900px; margin:0 auto; padding:40px 28px 64px; }
+.wrap { max-width:980px; margin:0 auto; padding:40px 28px 80px; }
 header.doc { border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:28px; }
 header.doc p.brand { font-family:'Cormorant Garamond', Georgia, serif; font-size:28px; letter-spacing:.12em; margin:0; }
 header.doc p.meta { color:var(--muted); margin:6px 0 0; font-size:12px; text-transform:uppercase; letter-spacing:.14em; }
-h1 { font-family:'Cormorant Garamond', Georgia, serif; font-size:32px; margin:0 0 12px; }
-h2 { font-family:'Cormorant Garamond', Georgia, serif; font-size:24px; margin:36px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
-h3 { font-size:16px; margin:22px 0 8px; }
+h1 { font-family:'Cormorant Garamond', Georgia, serif; font-size:34px; margin:0 0 12px; font-weight:600; }
+h2 { font-family:'Cormorant Garamond', Georgia, serif; font-size:26px; margin:40px 0 10px; padding-top:10px; border-top:1px solid var(--line); }
+h3 { font-size:15px; margin:22px 0 8px; }
 ul, ol { padding-left:1.25rem; }
 code { background:var(--bg); padding:1px 5px; font-size:12px; }
 table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:12.5px; }
 th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
 th { background:var(--bg); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
 tr:nth-child(even) td { background:#fcfbf8; }
-hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
 .note { background:var(--bg); border-left:3px solid var(--accent); padding:10px 14px; margin:16px 0; }
 @media print {
-  body { font-size:11.5px; }
+  body { font-size:11px; }
   .wrap { padding:0; max-width:none; }
   h2 { break-after: avoid; }
-  table { break-inside: avoid; }
+  table, tr { break-inside: avoid; }
   a { color:inherit; text-decoration:none; }
   .noprint { display:none !important; }
 }
 .toolbar { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:10px 28px; display:flex; gap:10px; z-index:5; }
-.toolbar button, .toolbar a { font:inherit; font-size:13px; padding:8px 14px; border:1px solid var(--ink); background:var(--ink); color:#fff; text-decoration:none; cursor:pointer; }
-.toolbar a.secondary { background:#fff; color:var(--ink); }
+.toolbar button { font:inherit; font-size:13px; padding:8px 14px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; }
 </style>
 </head>
 <body>
 <div class="toolbar noprint">
-  <button onclick="window.print()">Print / Save as PDF</button>
-  <a class="secondary" href="./AROMA-LANE-Client-Guides.zip">Download ZIP</a>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
 </div>
 <div class="wrap">
 <header class="doc">
   <p class="brand">AROMA LANE</p>
-  <p class="meta">Client handoff · Storefront</p>
-  <h1>Website guide (for client review)</h1>
+  <p class="meta">Client walkthrough · What the shopper sees, and who edits it</p>
+  <h1>Website guide</h1>
 </header>
-<p>This document explains the <strong>customer-facing storefront</strong>: every main page, what the shopper sees, and which admin data powers it.</p>
-<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
-<tr><td>Website URL</td><td><code>http://localhost:5173/</code> (or your live domain)</td></tr>
-<tr><td>Brand</td><td><strong>AROMA LANE</strong></td></tr>
-<tr><td>Style</td><td>Premium perfume / decant boutique (inspired by Scentira, Perfume Network, Whiff Culture — original brand)</td></tr>
-</tbody></table>
-<hr>
-<h2>1. Global chrome (every page)</h2>
+
+<p>This guide walks the customer website from top to bottom. Beside each block is the admin screen that changes it. Field-by-field instructions for those screens are in <strong>AROMA LANE — Admin data guide</strong>.</p>
+
+<table>
+<thead><tr><th>Item</th><th>Address</th></tr></thead>
+<tbody>
+<tr><td>Shop</td><td><code>http://localhost:5173/</code></td></tr>
+<tr><td>Admin</td><td><code>http://localhost:5173/admin</code></td></tr>
+<tr><td>API the shop uses</td><td><code>https://aroma-lane.onrender.com</code></td></tr>
+</tbody>
+</table>
+
+<div class="note">The API is on a free host. After it has been idle, the first page load can take about a minute while it wakes. Later clicks are normal.</div>
+
+<h2>1. On every page</h2>
 <h3>Announcement bar</h3>
-<ul><li>Black top ticker.</li><li>Text comes from <strong>Admin → Settings → Announcement bar text</strong>.</li><li>Typical: free shipping + complimentary samples messaging.</li></ul>
-<h3>Header</h3>
-<ul><li>Search (“Search fragrances”) → <code>/search?q=…</code></li><li>Logo → home</li><li>Account / Login → <code>/account</code> or <code>/account/login</code></li><li>Wishlist → <code>/account/wishlist</code> (login required to save)</li><li>Bag → opens <strong>cart drawer</strong></li></ul>
-<h3>Main navigation</h3>
-<p>Typical links (from menus / routes):</p>
-<ul><li>Shop / For Him / For Her / Collections / Brands / About</li></ul>
+<p>Black strip at the very top. It hides once the visitor scrolls and the header becomes the thin bar. Text: <strong>Words &amp; menus → Name &amp; footer → Top announcement bar</strong>.</p>
+<h3>Header, before scroll</h3>
+<ul>
+<li>Search. Typing suggests products. Enter opens <code>/search?q=…</code>.</li>
+<li>Logo, shop name, and the Arabic line. Name and Arabic line: <strong>Words &amp; menus → Name &amp; footer</strong>.</li>
+<li>Login, Wishlist, Bag. Bag opens the cart drawer. The gold count is the number of items.</li>
+<li>Menu: Shop, For Him, For Her, Collections, Brands, About, including dropdowns. Edited in <strong>Words &amp; menus → Menus → Top menu</strong>.</li>
+</ul>
+<h3>Header, after scroll</h3>
+<p>The announcement and the large logo hide. A thin bar remains: search icon, lowercase menu with a gold underline on the current page, and account, wishlist, and bag icons. This is the same menu data. It is not a second menu to fill.</p>
 <h3>Footer</h3>
-<ul><li>Brand blurb + support email/phone (<strong>Settings</strong>)</li><li>Links: About, Contact, FAQ, Track order, Shipping, Returns, Privacy, Terms</li><li><strong>Newsletter</strong> email field + Join → saves to <strong>Admin → Newsletter</strong></li><li>Success message: <em>“Subscribed. Welcome to the lane.”</em></li></ul>
-<hr>
-<h2>2. Homepage <code>/</code></h2>
-<p>Built from CMS + catalog flags.</p>
-<table><thead><tr><th>Section</th><th>What shopper sees</th><th>Admin source</th></tr></thead><tbody>
-<tr><td>Hero slider</td><td>Full-bleed image, title, subtitle, CTA</td><td><strong>Banners</strong> with placement <code>hero</code></td></tr>
-<tr><td>Story circles</td><td>Round tiles under hero</td><td><strong>Banners</strong> with placement <code>story</code></td></tr>
-<tr><td>Shop the edit</td><td>Large collection tiles</td><td><strong>Collections</strong> with Featured on homepage</td></tr>
-<tr><td>Everyone’s favourite</td><td>Product grid</td><td>Products with <strong>bestseller</strong></td></tr>
-<tr><td>Promo band</td><td>Mid-page image + CTA</td><td><strong>Banners</strong> with placement <code>promo</code></td></tr>
-<tr><td>New arrivals</td><td>Product grid</td><td>Products with <strong>newArrival</strong></td></tr>
-<tr><td>Shop by scent family</td><td>Image tiles (Woody, Floral…)</td><td>Collections returned as scent families</td></tr>
-<tr><td>Shop by brand</td><td>Brand cards with logos</td><td><strong>Brands</strong> (logo)</td></tr>
-<tr><td>Worn and loved</td><td>Star ratings + quotes</td><td><strong>Settings → Notes from customers</strong></td></tr>
-</tbody></table>
-<p><strong>Product cards show:</strong> image (hover second image), % off, New / Bestseller badges, brand, name, price + MRP, rating, Quick add, View (quick view).</p>
-<hr>
-<h2>3. Collections (PLP) <code>/collections/{slug}</code></h2>
-<p>Examples: <code>/collections/bestsellers</code>, <code>/collections/for-him</code>, <code>/collections/middle-eastern</code></p>
-<table><thead><tr><th>Element</th><th>Description</th></tr></thead><tbody>
-<tr><td>Hero</td><td>Collection image + name + description</td></tr>
-<tr><td>Filters</td><td>Brand, gender, family, concentration, in-stock, price min/max</td></tr>
-<tr><td>Sort</td><td>Featured, bestselling, newest, price, rating</td></tr>
-<tr><td>Grid</td><td>Product cards</td></tr>
-<tr><td>Pagination</td><td>Page numbers when many products</td></tr>
-</tbody></table>
-<p><strong>Admin:</strong> create collection → attach products via Product → Collections chips.</p>
-<hr>
+<ul>
+<li>Shop name, Arabic line, gold star rule, and the footer sentence.</li>
+<li>Newsletter. Email + Join. A success reads “Subscribed. Welcome to the lane.” The address appears in <strong>Admin → Newsletter</strong>.</li>
+<li>Explore column. Links from <strong>Words &amp; menus → Menus → Footer links</strong>.</li>
+<li>Atelier desk: email and phone from Name &amp; footer, plus Track your order and Contact.</li>
+<li>Copyright line uses the shop name and the current year.</li>
+</ul>
+<p>The cream background carries a faint eight-point star. That pattern is part of the design. It is not a field in the admin.</p>
+
+<h2>2. Homepage</h2>
+<p>Address: <code>/</code>. Sections stack in this order. Empty sections stay hidden when they have no products or no banners.</p>
+<table>
+<thead><tr><th>Section</th><th>What the shopper sees</th><th>Where the content comes from</th></tr></thead>
+<tbody>
+<tr><td>Hero</td><td>Full-height photo, Arabic line, shop name, headline, sentence, gold button, second text button. Two or more heroes rotate.</td><td>Banner placement <strong>Hero</strong> for photo, title, subtitle, and main button. Second button: <strong>Words &amp; menus → Homepage → Big photo</strong>.</td></tr>
+<tr><td>Stories</td><td>Round photos with captions</td><td>Banners with placement <strong>Story</strong></td></tr>
+<tr><td>Gold ticker</td><td>Repeating promises</td><td><strong>Words &amp; menus → Name &amp; footer → Scrolling promises</strong>, one per line</td></tr>
+<tr><td>Gifts</td><td>Up to three large gift cards</td><td>Heading: Homepage → Gift row. Cards: products with Type = Gift set. If there are few gift sets, featured and bestseller products fill the row.</td></tr>
+<tr><td>Bestsellers</td><td>Dark row of product cards</td><td>Heading: Homepage → Bestsellers. Cards: products ticked <strong>bestseller</strong>.</td></tr>
+<tr><td>Shop by mood</td><td>Up to three tall collection photos</td><td>Heading: Homepage → Shop by mood. Tiles: collections ticked <strong>Featured on homepage</strong>.</td></tr>
+<tr><td>Promo</td><td>Wide photo, small label, headline, button</td><td>One banner with placement <strong>Promo</strong>. The small label is the banner Eyebrow.</td></tr>
+<tr><td>Scent families</td><td>Photo tiles such as Woody and Floral</td><td>Heading: Homepage → Scent families. Tiles: collections whose Kind is <strong>Family</strong>. Add a family in Collections. No code change.</td></tr>
+<tr><td>Guidance</td><td>“Not sure where to start?” plus buttons and four collection thumbnails</td><td>Heading and buttons: Homepage → Not sure where to start. Thumbnails: the first featured collections.</td></tr>
+<tr><td>New arrivals</td><td>Product grid</td><td>Heading: Homepage → New arrivals. Cards: products ticked <strong>newArrival</strong>.</td></tr>
+<tr><td>For her / For him</td><td>Two product grids</td><td>Headings: Homepage → For her / For him. Cards: Gender = Women or Men.</td></tr>
+<tr><td>Brands</td><td>House cards</td><td>Heading: Homepage → Brands. Cards: every active brand, using the logo.</td></tr>
+<tr><td>Customer quotes</td><td>Star quotes on a dark band</td><td>Heading: Homepage → Customer quotes. The quotes: <strong>Shipping &amp; payments → Notes from customers</strong>.</td></tr>
+</tbody>
+</table>
+
+<h3>Product card</h3>
+<p>Used on the homepage, collections, search, and related products.</p>
+<ul>
+<li>Photo. A second photo fades in on hover when one was saved.</li>
+<li>Badges on the photo: percent off, New, Bestseller, Sold out.</li>
+<li>Brand, name, a short gold rule, price, struck MRP, and rating.</li>
+<li><strong>Add to bag</strong> is a small gold pill. It adds the first in-stock size and opens the bag.</li>
+<li><strong>View</strong> opens the product page.</li>
+</ul>
+
+<h2>3. Collection page</h2>
+<p>Address: <code>/collections/{slug}</code>. Examples: <code>/collections/bestsellers</code>, <code>/collections/woody</code>.</p>
+<table>
+<thead><tr><th>Part</th><th>What the shopper sees</th><th>Edited in</th></tr></thead>
+<tbody>
+<tr><td>Hero</td><td>Image, name, description</td><td>Collections</td></tr>
+<tr><td>Filters</td><td>Brand, gender, family, concentration, in stock, minimum and maximum price</td><td>The values come from the products in that collection</td></tr>
+<tr><td>Sort</td><td>Featured, bestselling, newest, price, rating</td><td>Automatic</td></tr>
+<tr><td>Grid</td><td>Product cards</td><td>Products whose collection chips include this collection</td></tr>
+<tr><td>Pages</td><td>Page numbers when the list is long</td><td>Automatic</td></tr>
+</tbody>
+</table>
+
 <h2>4. Brands</h2>
-<h3>Brand index <code>/brands</code></h3>
-<ul><li>Grid of houses with banner/logo, name, short description.</li></ul>
-<h3>Brand page <code>/brands/{slug}</code></h3>
-<ul><li>Hero image (banner preferred)</li><li>Description</li><li>Product grid for that house</li></ul>
-<p><strong>Admin:</strong> Brands tab (name, logo, banner, SEO, description).</p>
-<hr>
-<h2>5. Product detail (PDP) <code>/products/{slug}</code></h2>
-<table><thead><tr><th>Block</th><th>Details</th></tr></thead><tbody>
-<tr><td>Gallery</td><td>Primary + secondary images; thumbnails</td></tr>
-<tr><td>Brand link</td><td>Goes to brand page</td></tr>
-<tr><td>Title, rating</td><td>Name + average stars / count</td></tr>
-<tr><td>Price</td><td>Selling price, MRP strike, <strong>% off</strong></td></tr>
-<tr><td>Meta</td><td>Concentration · gender · taxes note</td></tr>
-<tr><td>Size picker</td><td>Each variant with its own price; sold-out disabled</td></tr>
-<tr><td>Qty</td><td>− / +</td></tr>
-<tr><td>Actions</td><td>Add to bag · Buy now · Wishlist</td></tr>
-<tr><td>Trust row</td><td>Free shipping / Partial COD / Authenticity</td></tr>
-<tr><td>In this set</td><td>Gift-set vial list (when product is a gift set)</td></tr>
-<tr><td>Specs</td><td>Longevity, sillage, family</td></tr>
-<tr><td>Tabs</td><td>Description · Notes (top/heart/base) · Reviews</td></tr>
-<tr><td>Write a review</td><td>Logged-in customers; appears after admin <strong>Approve</strong></td></tr>
-<tr><td>You might also like</td><td>Related products</td></tr>
-<tr><td>Recently viewed</td><td>Local browser history of PDPs</td></tr>
-<tr><td>Mobile sticky bar</td><td>Price + Add to bag</td></tr>
-</tbody></table>
-<p><strong>Admin:</strong> Products tab (all fields + flags featured / bestseller / newArrival).</p>
-<hr>
-<h2>6. Search <code>/search?q=…</code></h2>
-<ul><li>Results grid of matching products.</li><li>Same product cards as homepage/PLP.</li></ul>
-<hr>
-<h2>7. Cart</h2>
-<h3>Drawer (from Bag icon)</h3>
-<ul><li>Line items with image, size, qty, price</li><li>Subtotal + free-shipping note</li><li>View bag · Checkout</li></ul>
-<h3>Cart page <code>/cart</code></h3>
-<ul><li>Full cart edit</li><li>Coupon code field</li><li>Totals (subtotal, discount, shipping, tax)</li><li>Continue to checkout</li></ul>
-<p><strong>Admin coupons</strong> power discount / free shipping rules.</p>
-<hr>
-<h2>8. Checkout <code>/checkout</code></h2>
-<p>One-page checkout with sticky summary.</p>
-<table><thead><tr><th>Section</th><th>Fields / options</th></tr></thead><tbody>
-<tr><td>Contact &amp; delivery</td><td>Name, email, phone, pincode, address lines, city, state</td></tr>
-<tr><td>Payment</td><td>Test payment (dev) · Partial COD · Razorpay (needs live keys)</td></tr>
-<tr><td>Samples</td><td>Complimentary sample picker when cart crosses sample threshold</td></tr>
-<tr><td>Summary</td><td>Lines, subtotal, discount, shipping, tax, total</td></tr>
-</tbody></table>
-<p>After success → order confirmation <code>/order/{orderNumber}</code>.</p>
-<p><strong>Admin settings</strong> control: shipping flat, free-ship threshold, tax, COD, sample threshold/allowance.</p>
-<hr>
-<h2>9. Order tracking <code>/track</code></h2>
-<ul><li>Form: order number + phone</li><li>Shows status, tracking, timeline, items</li></ul>
-<p>Also linked from footer <strong>Track order</strong>.</p>
-<hr>
+<table>
+<thead><tr><th>Page</th><th>What the shopper sees</th><th>Edited in</th></tr></thead>
+<tbody>
+<tr><td><code>/brands</code></td><td>A grid of houses: banner or logo, name, description</td><td>Brands</td></tr>
+<tr><td><code>/brands/{slug}</code></td><td>Hero, description, then that house’s products</td><td>Brands, plus products assigned to that brand</td></tr>
+</tbody>
+</table>
+
+<h2>5. Product page</h2>
+<p>Address: <code>/products/{slug}</code>. The left photo stays in view while the buy column scrolls. When the buy column ends, the page scrolls as one piece.</p>
+<table>
+<thead><tr><th>Block</th><th>What the shopper sees</th><th>Edited in</th></tr></thead>
+<tbody>
+<tr><td>Breadcrumb</td><td>Home / collection / product name</td><td>Product and its first collection</td></tr>
+<tr><td>Gallery</td><td>Large photo, percent-off badge, arrows, thumbnails</td><td>Primary and second image on the product</td></tr>
+<tr><td>Title and price</td><td>Brand, name, price, struck MRP, share</td><td>Product. Share copies the link.</td></tr>
+<tr><td>Question pills</td><td>What is this product, How does it smell, What are decants</td><td>Fixed labels. They jump to the tabs below.</td></tr>
+<tr><td>Size</td><td>One button per size, with its own price. Sold out is disabled.</td><td>Product sizes</td></tr>
+<tr><td>Quantity and buttons</td><td>Minus, plus, Add to cart, Save to wishlist, Buy now</td><td>Wishlist needs a login. Buy now goes to checkout.</td></tr>
+<tr><td>Complete your order</td><td>Up to two related products</td><td>Related products stored on the product</td></tr>
+<tr><td>Checkout line</td><td>Small line such as Secure checkout</td><td>Words &amp; menus → Product page</td></tr>
+<tr><td>Authenticity box</td><td>Heading and sentence</td><td>Words &amp; menus → Product page</td></tr>
+<tr><td>Three promises</td><td>Payment, Delivery, Assurance</td><td>Words &amp; menus → Product page → Three promise boxes</td></tr>
+</tbody>
+</table>
+<p>Under that, a full-width band with five tabs:</p>
+<table>
+<thead><tr><th>Tab</th><th>Contents</th><th>Edited in</th></tr></thead>
+<tbody>
+<tr><td>Product description</td><td>Description, gift-set contents when present, longevity, sillage, family</td><td>The product form</td></tr>
+<tr><td>Scent notes</td><td>Top, heart, base</td><td>The product form</td></tr>
+<tr><td>Return &amp; refund</td><td>Short policy and a link to the full page</td><td>Words &amp; menus → Product page. The long page is Pages, slug <code>return-refund-policy</code>.</td></tr>
+<tr><td>About decants</td><td>Explanation and the four points</td><td>Words &amp; menus → Product page</td></tr>
+<tr><td>Reviews</td><td>Approved reviews, and a form when the shopper is logged in</td><td>The shopper writes it. It appears after <strong>Reviews → Approve</strong>.</td></tr>
+</tbody>
+</table>
+<p>Below the tabs: related products, then recently viewed (stored in that browser only). On a phone, a bar stays at the bottom with price and Add to bag.</p>
+
+<h2>6. Search</h2>
+<p>Address: <code>/search?q=…</code>. Matching product cards. Empty state: “No matches”.</p>
+
+<h2>7. Bag</h2>
+<h3>Drawer</h3>
+<p>Opens from the bag icon. Each line shows image, name, size, quantity, and price. The free-shipping note uses the threshold from Shipping &amp; payments. Buttons: view the full bag, or go to checkout.</p>
+<h3>Bag page <code>/cart</code></h3>
+<p>Same lines, plus a coupon field and the totals: subtotal, discount, shipping, tax, total. Coupons are created in <strong>Admin → Coupons</strong>.</p>
+
+<h2>8. Checkout</h2>
+<p>Address: <code>/checkout</code>. One page, summary on the right.</p>
+<table>
+<thead><tr><th>Group</th><th>Fields</th></tr></thead>
+<tbody>
+<tr><td>Contact and delivery</td><td>Full name, email, phone, pincode, address line 1, address line 2, city, state</td></tr>
+<tr><td>Complimentary samples</td><td>Shown only when the bag crosses the sample threshold. The shopper may pick up to the allowance set in Shipping &amp; payments.</td></tr>
+<tr><td>Payment</td><td>Test payment. Partial COD, when COD is enabled. Razorpay, when live keys are added.</td></tr>
+<tr><td>Summary</td><td>Lines, samples marked Free, subtotal, discount, shipping, tax, total</td></tr>
+<tr><td>Place order</td><td>Opens <code>/order/{orderNumber}</code></td></tr>
+</tbody>
+</table>
+
+<h2>9. Track an order</h2>
+<p>Address: <code>/track</code>. Also linked from the footer. The shopper enters the order number and the phone used at checkout. The page shows status, tracking number when you have saved one, the timeline, and the items.</p>
+
 <h2>10. Account</h2>
-<table><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody>
-<tr><td><code>/account/login</code></td><td>Email + password login</td></tr>
-<tr><td><code>/account/register</code></td><td>Create customer account</td></tr>
-<tr><td><code>/account</code></td><td>Profile, orders, addresses</td></tr>
-<tr><td><code>/account/wishlist</code></td><td>Saved products</td></tr>
-</tbody></table>
-<hr>
-<h2>11. Content &amp; support pages</h2>
-<table><thead><tr><th>Route</th><th>Content</th></tr></thead><tbody>
-<tr><td><code>/pages/{slug}</code></td><td>Static policies / about from <strong>Admin → Pages</strong></td></tr>
-<tr><td><code>/pages/faq</code></td><td>Accordion from <strong>Admin → FAQs</strong></td></tr>
-<tr><td><code>/contact</code></td><td>Contact form → <strong>Admin → Contact inbox</strong></td></tr>
-</tbody></table>
-<hr>
-<h2>12. Shopper journey (happy path)</h2>
-<ol><li>1. Land on homepage → browse hero / bestsellers  </li><li>2. Open a collection → filter / sort  </li><li>3. Open PDP → pick size → Add to bag  </li><li>4. Cart drawer → apply coupon (optional) → Checkout  </li><li>5. Enter address → choose payment → Place order  </li><li>6. Track order later with order number + phone  </li><li>7. Optionally: wishlist, review, newsletter signup  </li></ol>
-<hr>
-<h2>13. How admin data maps to the website</h2>
-<pre class="note"><code>Brands          →  /brands, brand pages, product “house” name
-Collections     →  /collections/*, homepage tiles, scent family
-Products        →  cards, PDP, search, related
-Banners         →  homepage hero / promo / stories
-Pages + FAQs    →  footer policy &amp; FAQ URLs
-Coupons         →  cart / checkout discounts
-Settings        →  announcement, shipping, tax, COD, samples, testimonials
-Newsletter      →  footer Join list (admin view only)
-Contact inbox   →  /contact submissions (admin view only)
-Orders          →  created by checkout (admin fulfils)
-Reviews         →  written on PDP, shown after Approve</code></pre>
-<hr>
-<h2>14. What the client should review on the live site</h2>
-<p><label><input type="checkbox" disabled > Homepage looks premium; images load; CTAs go to correct collections  </label></p>
-<p><label><input type="checkbox" disabled > Every brand has logo/banner and products  </label></p>
-<p><label><input type="checkbox" disabled > Collection pages have hero image + description  </label></p>
-<p><label><input type="checkbox" disabled > Each product has correct sizes, prices, notes, photos  </label></p>
-<p><label><input type="checkbox" disabled > Gift sets show “In this set” contents  </label></p>
-<p><label><input type="checkbox" disabled > Cart + coupon behave as expected  </label></p>
-<p><label><input type="checkbox" disabled > Checkout totals match Settings (shipping / tax / free ship)  </label></p>
-<p><label><input type="checkbox" disabled > Policies, FAQ, Contact, Track order work from footer  </label></p>
-<p><label><input type="checkbox" disabled > Newsletter signup appears in Admin → Newsletter  </label></p>
-<p><label><input type="checkbox" disabled > Testimonials match Admin → Settings → Notes from customers  </label></p>
-<hr>
-<h2>15. Deferred / not live yet (for client expectations)</h2>
-<p>These were audited on reference sites but are optional / need third-party keys:</p>
-<ul><li>Live Razorpay charges (test mode works without keys for “Test payment”)  </li><li>Shiprocket label purchase  </li><li>SMS OTP login  </li><li>Email / WhatsApp transactional send  </li><li>Direct image file upload (URLs are used today)  </li><li>EMI checkout widgets  </li></ul>
-<hr>
-<p><em>Document version: AROMA LANE website guide — for client walkthrough.</em></p>
-<p class="note"><em>Tip: use “Print / Save as PDF” above to download a PDF for WhatsApp/email.</em></p>
+<table>
+<thead><tr><th>Address</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>/account/login</code></td><td>Email and password</td></tr>
+<tr><td><code>/account/register</code></td><td>New customer account</td></tr>
+<tr><td><code>/account</code></td><td>Profile, saved addresses, past orders</td></tr>
+<tr><td><code>/account/wishlist</code></td><td>Saved products. Login is required.</td></tr>
+</tbody>
+</table>
+
+<h2>11. Pages, help, and contact</h2>
+<table>
+<thead><tr><th>Address</th><th>What it is</th><th>Edited in</th></tr></thead>
+<tbody>
+<tr><td><code>/pages/about</code></td><td>About the house</td><td>Pages, slug <code>about</code></td></tr>
+<tr><td><code>/pages/shipping-policy</code></td><td>Shipping policy</td><td>Pages</td></tr>
+<tr><td><code>/pages/return-refund-policy</code></td><td>Full returns policy</td><td>Pages. The short version on the product page is separate.</td></tr>
+<tr><td><code>/pages/privacy-policy</code></td><td>Privacy</td><td>Pages</td></tr>
+<tr><td><code>/pages/terms</code></td><td>Terms</td><td>Pages</td></tr>
+<tr><td><code>/pages/faq</code></td><td>Questions and answers</td><td>FAQs. Active questions only.</td></tr>
+<tr><td><code>/contact</code></td><td>Name, email, phone, message</td><td>Arrives in Admin → Messages</td></tr>
+</tbody>
+</table>
+
+<h2>12. A normal visit</h2>
+<ol>
+<li>Land on the homepage and open a collection from the menu or a tile.</li>
+<li>Filter or sort, then open a product.</li>
+<li>Choose a size and add it to the bag.</li>
+<li>Apply a coupon if you have one, then check out.</li>
+<li>Enter the address, choose payment, and place the order.</li>
+<li>Later, track it with the order number and phone.</li>
+<li>Optional: save to wishlist, write a review, or join the newsletter.</li>
+</ol>
+
+<h2>13. Review before you share the shop</h2>
+<ul>
+<li>Homepage photos load, and each button opens the right collection.</li>
+<li>The thin header appears after a scroll and does not jump the page.</li>
+<li>Every brand has a logo, and every featured collection has an image.</li>
+<li>A Family collection appears in Shop by scent family.</li>
+<li>Each product has sizes, prices, notes, and at least one photo. Badges match the ticks.</li>
+<li>The authenticity box and the three promises match Words &amp; menus → Product page.</li>
+<li>Bag totals match Shipping &amp; payments.</li>
+<li>Footer links open About, policies, FAQ, track, and contact.</li>
+<li>A newsletter signup appears under Admin → Newsletter.</li>
+<li>A contact message appears under Admin → Messages.</li>
+<li>A review stays hidden until Approve.</li>
+</ul>
+
+<h2>14. Not switched on yet</h2>
+<ul>
+<li>Live card charges through Razorpay. Test payment works without keys.</li>
+<li>Buying a courier label from Shiprocket. You can still type a tracking number on the order.</li>
+<li>SMS login, and automatic email or WhatsApp messages.</li>
+<li>Uploading an image file. Paste an image URL instead.</li>
+<li>EMI widgets at checkout.</li>
+</ul>
+
+<p><em>AROMA LANE website guide. Matches the current shop: Words &amp; menus, family collections, product-page promises, and the Render API.</em></p>
 </div>
 </body>
 </html>

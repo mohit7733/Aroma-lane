@@ -3,313 +3,524 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Admin data guide (for client fill)</title>
+<title>AROMA LANE — Admin data guide</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Outfit:wght@400;500;600&display=swap');
 :root { --ink:#1c1a17; --muted:#6b655c; --line:#ddd5c8; --bg:#f6f3ee; --accent:#a68456; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: Outfit, system-ui, sans-serif; color:var(--ink); background:#fff; line-height:1.55; font-size:14px; }
-.wrap { max-width:900px; margin:0 auto; padding:40px 28px 64px; }
+.wrap { max-width:980px; margin:0 auto; padding:40px 28px 80px; }
 header.doc { border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:28px; }
 header.doc p.brand { font-family:'Cormorant Garamond', Georgia, serif; font-size:28px; letter-spacing:.12em; margin:0; }
 header.doc p.meta { color:var(--muted); margin:6px 0 0; font-size:12px; text-transform:uppercase; letter-spacing:.14em; }
-h1 { font-family:'Cormorant Garamond', Georgia, serif; font-size:32px; margin:0 0 12px; }
-h2 { font-family:'Cormorant Garamond', Georgia, serif; font-size:24px; margin:36px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
-h3 { font-size:16px; margin:22px 0 8px; }
+h1 { font-family:'Cormorant Garamond', Georgia, serif; font-size:34px; margin:0 0 12px; font-weight:600; }
+h2 { font-family:'Cormorant Garamond', Georgia, serif; font-size:26px; margin:40px 0 10px; padding-top:10px; border-top:1px solid var(--line); }
+h3 { font-size:15px; margin:22px 0 8px; letter-spacing:.02em; }
+p, li { font-size:14px; }
 ul, ol { padding-left:1.25rem; }
 code { background:var(--bg); padding:1px 5px; font-size:12px; }
 table { width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:12.5px; }
 th, td { border:1px solid var(--line); padding:8px 10px; vertical-align:top; text-align:left; }
 th { background:var(--bg); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
 tr:nth-child(even) td { background:#fcfbf8; }
-hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
 .note { background:var(--bg); border-left:3px solid var(--accent); padding:10px 14px; margin:16px 0; }
+.toc a { color:var(--ink); text-decoration:none; }
+.toc a:hover { color:var(--accent); }
 @media print {
-  body { font-size:11.5px; }
+  body { font-size:11px; }
   .wrap { padding:0; max-width:none; }
   h2 { break-after: avoid; }
-  table { break-inside: avoid; }
+  table, tr { break-inside: avoid; }
   a { color:inherit; text-decoration:none; }
   .noprint { display:none !important; }
 }
 .toolbar { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:10px 28px; display:flex; gap:10px; z-index:5; }
-.toolbar button, .toolbar a { font:inherit; font-size:13px; padding:8px 14px; border:1px solid var(--ink); background:var(--ink); color:#fff; text-decoration:none; cursor:pointer; }
-.toolbar a.secondary { background:#fff; color:var(--ink); }
+.toolbar button { font:inherit; font-size:13px; padding:8px 14px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; }
 </style>
 </head>
 <body>
 <div class="toolbar noprint">
-  <button onclick="window.print()">Print / Save as PDF</button>
-  <a class="secondary" href="./AROMA-LANE-Client-Guides.zip">Download ZIP</a>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
 </div>
 <div class="wrap">
 <header class="doc">
   <p class="brand">AROMA LANE</p>
-  <p class="meta">Client handoff · Admin panel</p>
-  <h1>Admin data guide (for client fill)</h1>
+  <p class="meta">Operations handbook · Every admin tab and every field</p>
+  <h1>Admin data guide</h1>
 </header>
-<p>Use this document to enter <strong>real brand data</strong> into the admin panel the same way the demo catalog is structured.</p>
-<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
-<tr><td>Admin URL</td><td><code>http://localhost:5173/admin</code> (or your live <code>/admin</code>)</td></tr>
-<tr><td>Login</td><td>Seeded super admin email + password (from your team / <code>.env</code>)</td></tr>
-<tr><td>Storefront</td><td>Opens from admin → <strong>View store →</strong></td></tr>
-</tbody></table>
-<p><strong>How to use this file</strong></p>
-<ol><li>1. Create <strong>Brands</strong> first.</li><li>2. Create <strong>Collections</strong> next.</li><li>3. Create <strong>Products</strong> (link brand + collections).</li><li>4. Fill <strong>Banners</strong>, <strong>Pages</strong>, <strong>FAQs</strong>, <strong>Coupons</strong>, <strong>Settings</strong> (including testimonials).</li><li>5. Use <strong>Inventory</strong> only to adjust stock later.</li><li>6. <strong>Orders / Customers / Reviews / Newsletter / Contact</strong> are mostly live data — not seed content.</li></ol>
-<p>Each field below shows: <strong>Label · Type · Required? · What to enter · Example</strong>.</p>
-<hr>
-<h2>0. Login</h2>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
+
+<p>This is the working manual for the person who fills and runs the shop. Every left-menu screen is listed below, with every input, what to type, and where it appears for customers.</p>
+
+<table>
+<thead><tr><th>Item</th><th>Address</th></tr></thead>
+<tbody>
+<tr><td>Shop</td><td><code>http://localhost:5173/</code></td></tr>
+<tr><td>Admin</td><td><code>http://localhost:5173/admin</code></td></tr>
+<tr><td>Live API</td><td><code>https://aroma-lane.onrender.com</code></td></tr>
+<tr><td>In-admin guide</td><td>Left menu → <strong>Guide book</strong></td></tr>
+<tr><td>Printable shop tour</td><td><code>AROMA-LANE-Website-Guide.html</code> in this same folder</td></tr>
+</tbody>
+</table>
+
+<div class="note">After you press Save, refresh the shop tab. The first request after a quiet period can take about a minute, because the free API sleeps when nobody is using it.</div>
+
+<h2>Contents</h2>
+<ol class="toc">
+<li><a href="#order">Fill order</a></li>
+<li><a href="#menu">Left menu</a></li>
+<li><a href="#login">Login</a></li>
+<li><a href="#guide">Guide book</a></li>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#stock">Stock</a></li>
+<li><a href="#brands">Brands</a></li>
+<li><a href="#collections">Collections</a></li>
+<li><a href="#orders">Orders</a></li>
+<li><a href="#customers">Customers</a></li>
+<li><a href="#coupons">Coupons</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#words">Words &amp; menus</a></li>
+<li><a href="#banners">Banners</a></li>
+<li><a href="#pages">Pages</a></li>
+<li><a href="#faqs">FAQs</a></li>
+<li><a href="#newsletter">Newsletter</a></li>
+<li><a href="#messages">Messages</a></li>
+<li><a href="#shipping">Shipping &amp; payments</a></li>
+<li><a href="#staff">Staff</a></li>
+<li><a href="#auto">What fills itself</a></li>
+</ol>
+
+<h2 id="order">1. Fill order</h2>
+<ol>
+<li>Brands</li>
+<li>Collections (set Kind and Featured before products)</li>
+<li>Products, including sizes, prices, photos, and collection chips</li>
+<li>Banners (hero, promo, stories)</li>
+<li>Words &amp; menus (name, headings, product-page promises, header and footer links)</li>
+<li>Pages and FAQs</li>
+<li>Coupons</li>
+<li>Shipping &amp; payments</li>
+<li>Walk the shop: home → collection → product → bag → checkout</li>
+</ol>
+<p>Orders, customers, reviews, newsletter signups, and contact messages arrive from the shop. You do not type those in.</p>
+
+<h2 id="menu">2. Left menu</h2>
+<table>
+<thead><tr><th>Group</th><th>Screen</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>Overview</td><td>Sales, stock health, recent orders</td></tr>
+<tr><td>Start</td><td>Guide book</td><td>Short version of this manual, inside the panel</td></tr>
+<tr><td>Catalog</td><td>Products</td><td>Bottles, prices, photos, notes, flags</td></tr>
+<tr><td>Catalog</td><td>Stock</td><td>Change quantity by SKU</td></tr>
+<tr><td>Catalog</td><td>Brands</td><td>Houses</td></tr>
+<tr><td>Catalog</td><td>Collections</td><td>Categories, families, mood tiles</td></tr>
+<tr><td>Sales</td><td>Orders</td><td>Fulfilment, tracking, refunds</td></tr>
+<tr><td>Sales</td><td>Customers</td><td>Accounts and addresses</td></tr>
+<tr><td>Sales</td><td>Coupons</td><td>Discount codes</td></tr>
+<tr><td>Sales</td><td>Reviews</td><td>Approve or hide customer reviews</td></tr>
+<tr><td>Website</td><td>Words &amp; menus</td><td>Every sentence, promise, and menu link</td></tr>
+<tr><td>Website</td><td>Banners</td><td>Hero, promo band, story circles</td></tr>
+<tr><td>Website</td><td>Pages</td><td>About and policies</td></tr>
+<tr><td>Website</td><td>FAQs</td><td>Help questions</td></tr>
+<tr><td>Inbox</td><td>Newsletter</td><td>Footer signups</td></tr>
+<tr><td>Inbox</td><td>Messages</td><td>Contact form</td></tr>
+<tr><td>Setup</td><td>Shipping &amp; payments</td><td>Shipping, tax, COD, samples, quotes</td></tr>
+<tr><td>Setup</td><td>Staff</td><td>Who can log in</td></tr>
+</tbody>
+</table>
+<p><strong>View store →</strong> at the bottom of the menu opens the customer site.</p>
+
+<h2 id="login">3. Login</h2>
+<p>Screen: <code>/admin/login</code></p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
 <tr><td>Email</td><td>text</td><td>Yes</td><td>Staff email</td><td><code>admin@aromalane.com</code></td></tr>
-<tr><td>Password</td><td>password</td><td>Yes</td><td>Staff password</td><td>(your password)</td></tr>
-</tbody></table>
-<hr>
-<h2>1. Overview</h2>
-<p><strong>No create form.</strong> Read-only dashboard.</p>
-<table><thead><tr><th>Control</th><th>Purpose</th></tr></thead><tbody>
-<tr><td>From / To dates</td><td>Filter stats window</td></tr>
-<tr><td>Apply</td><td>Reload metrics</td></tr>
-</tbody></table>
-<p>Shows: revenue, paid orders, all orders, customers, products, status counts, low/out of stock, recent orders, top sellers.</p>
-<hr>
-<h2>2. Products</h2>
-<p><strong>Path:</strong> Admin → Products   <strong>Actions:</strong> Add product · Edit · Archive · click row for detail pane</p>
-<h3>Product form fields</h3>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Name</td><td>text</td><td>Yes</td><td>Product display name</td><td><code>Noir Circuit Extrait</code></td></tr>
-<tr><td>Brand</td><td>dropdown</td><td>Yes</td><td>Must exist under Brands first</td><td><code>Oud &amp; Ember</code></td></tr>
-<tr><td>Type</td><td>dropdown</td><td>Yes</td><td><code>perfume</code> / <code>gift_set</code> / <code>accessory</code> / <code>sample</code></td><td><code>perfume</code></td></tr>
-<tr><td>Gender</td><td>dropdown</td><td>Yes</td><td><code>men</code> / <code>women</code> / <code>unisex</code></td><td><code>men</code></td></tr>
-<tr><td>Family</td><td>text</td><td>Recommended</td><td>Scent family for filters</td><td><code>Woody</code></td></tr>
-<tr><td>Concentration</td><td>text</td><td>Recommended</td><td>EDP, EDT, Extrait, Parfum, Discovery…</td><td><code>Extrait</code></td></tr>
-<tr><td>Primary image URL</td><td>URL</td><td>Strongly recommended</td><td>Main bottle / pack shot</td><td><code>https://…/product-1.jpg</code></td></tr>
-<tr><td>Second image URL</td><td>URL</td><td>Optional</td><td>Hover / gallery image 2</td><td><code>https://…/product-1b.jpg</code></td></tr>
-<tr><td>Longevity</td><td>text</td><td>Optional</td><td>Wear time shown on PDP</td><td><code>10-12 hours</code></td></tr>
-<tr><td>Sillage</td><td>text</td><td>Optional</td><td>Projection</td><td><code>Strong</code></td></tr>
-<tr><td>Top notes</td><td>text (comma-separated)</td><td>Optional</td><td>Opening notes</td><td><code>Bergamot, Black pepper</code></td></tr>
-<tr><td>Heart notes</td><td>text (comma-separated)</td><td>Optional</td><td>Mid notes</td><td><code>Cedar, Rose</code></td></tr>
-<tr><td>Base notes</td><td>text (comma-separated)</td><td>Optional</td><td>Dry-down</td><td><code>Oud, Amber, Musk</code></td></tr>
-<tr><td>Description</td><td>textarea</td><td>Recommended</td><td>Long PDP copy</td><td>Full product story</td></tr>
-<tr><td>featured</td><td>checkbox</td><td>Optional</td><td>Shows in homepage “featured” rail</td><td>✓ if hero product</td></tr>
-<tr><td>bestseller</td><td>checkbox</td><td>Optional</td><td>Homepage bestsellers + badge</td><td>✓</td></tr>
-<tr><td>newArrival</td><td>checkbox</td><td>Optional</td><td>Homepage new arrivals + “New” badge</td><td>✓</td></tr>
-<tr><td>Collections</td><td>multi-select chips</td><td>Recommended</td><td>Click to attach PLP categories</td><td><code>For Him</code>, <code>Woody</code>, <code>Bestsellers</code></td></tr>
-</tbody></table>
-<h3>Variants (repeatable — click <strong>+ Add size</strong>)</h3>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Size</td><td>text</td><td>Yes</td><td>Size label on PDP / cart</td><td><code>50ml</code> or <code>5ml Decant</code></td></tr>
-<tr><td>SKU</td><td>text</td><td>Recommended</td><td>Unique stock code (auto if empty)</td><td><code>AL01-50ML</code></td></tr>
-<tr><td>Barcode</td><td>text</td><td>Optional</td><td>Barcode / EAN</td><td><code>8901234567890</code></td></tr>
-<tr><td>MRP</td><td>number</td><td>Yes</td><td>Compare-at / strike price (₹)</td><td><code>2999</code></td></tr>
-<tr><td>Price</td><td>number</td><td>Yes</td><td>Selling price (₹)</td><td><code>2499</code></td></tr>
-<tr><td>Stock</td><td>number</td><td>Yes</td><td>Units available for this size</td><td><code>20</code></td></tr>
-</tbody></table>
-<h3>Product list actions</h3>
-<table><thead><tr><th>Action</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Search</td><td>Filter by name / brand</td></tr>
-<tr><td>Click product row</td><td>Opens detail (images, notes, variants)</td></tr>
-<tr><td>Edit</td><td>Loads form for update</td></tr>
-<tr><td>Archive</td><td>Soft-removes from catalog</td></tr>
-</tbody></table>
-<h3>Gift sets tip</h3>
-<ul><li>Set <strong>Type</strong> = <code>gift_set</code>.</li><li>Use one variant (e.g. <code>3 x 5ml</code>).</li><li>Bundle line items (“In this set”) are currently seeded in data/API; if you need custom vial lists for every gift set, ask the team to expose that field in admin.</li></ul>
-<hr>
-<h2>3. Inventory</h2>
-<p><strong>Path:</strong> Admin → Inventory   <strong>Purpose:</strong> Change stock by SKU without editing the full product.</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>SKU</td><td>dropdown</td><td>Yes</td><td>Pick product + size</td><td><code>Noir Circuit Extrait — 50ml (AL01-50ML)</code></td></tr>
-<tr><td>Stock</td><td>number</td><td>Yes</td><td>New stock quantity</td><td><code>45</code></td></tr>
-<tr><td>Reason</td><td>text</td><td>Recommended</td><td>Audit note</td><td><code>Restock from warehouse</code></td></tr>
-</tbody></table>
-<p>Table columns (read-only): product image, name, size, SKU, price, stock.</p>
-<hr>
-<h2>4. Brands</h2>
-<p><strong>Path:</strong> Admin → Brands   <strong>Actions:</strong> Create · Edit · Delete</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Name</td><td>text</td><td>Yes</td><td>House name</td><td><code>Maison Noor</code></td></tr>
-<tr><td>Slug (optional)</td><td>text</td><td>Optional</td><td>URL path; auto if blank</td><td><code>maison-noor</code></td></tr>
-<tr><td>Description</td><td>textarea</td><td>Recommended</td><td>Brand blurb on brand page</td><td>Warm Middle Eastern…</td></tr>
-<tr><td>Logo URL</td><td>URL</td><td>Recommended</td><td>Card / homepage brand image</td><td><code>https://…/logo.jpg</code></td></tr>
-<tr><td>Banner URL</td><td>URL</td><td>Recommended</td><td>Brand page hero</td><td><code>https://…/banner.jpg</code></td></tr>
-<tr><td>SEO title</td><td>text</td><td>Optional</td><td>Browser / Google title</td><td>`Maison Noor \</td><td>AROMA LANE`</td></tr>
-<tr><td>SEO description</td><td>text</td><td>Optional</td><td>Meta description</td><td>Short SEO sentence</td></tr>
-<tr><td>Sort</td><td>number</td><td>Optional</td><td>Lower = earlier in lists</td><td><code>1</code></td></tr>
-</tbody></table>
-<p><strong>Storefront impact:</strong> <code>/brands</code>, <code>/brands/{slug}</code>, homepage “Shop by brand”.</p>
-<hr>
-<h2>5. Collections</h2>
-<p><strong>Path:</strong> Admin → Collections   <strong>Actions:</strong> Create · Edit · Delete</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Name</td><td>text</td><td>Yes</td><td>Collection title</td><td><code>Middle Eastern</code></td></tr>
-<tr><td>Slug (optional)</td><td>text</td><td>Optional</td><td>URL <code>/collections/{slug}</code></td><td><code>middle-eastern</code></td></tr>
-<tr><td>Description</td><td>textarea</td><td>Recommended</td><td>Shown on PLP hero</td><td>Oud, saffron, amber…</td></tr>
-<tr><td>Image URL</td><td>URL</td><td>Recommended</td><td>PLP hero + homepage tiles</td><td><code>https://…/collection.jpg</code></td></tr>
-<tr><td>Kind</td><td>dropdown</td><td>Yes</td><td><code>category</code> / <code>campaign</code> / <code>gender</code> / <code>family</code> / <code>gift</code> / <code>sale</code></td><td><code>category</code></td></tr>
-<tr><td>Featured on homepage</td><td>checkbox</td><td>Optional</td><td>Appears in “Shop the edit”</td><td>✓</td></tr>
-<tr><td>Sort</td><td>number</td><td>Optional</td><td>Display order</td><td><code>4</code></td></tr>
-</tbody></table>
-<p><strong>Attach products:</strong> open each Product → select collection chips → Save.</p>
-<p><strong>Typical kinds to create</strong></p>
-<ul><li>Gender: For Him, For Her, Unisex  </li><li>Category: Middle Eastern, Designer Edit, Niche, Decants  </li><li>Family: Woody, Floral, Aquatic, Gourmand  </li><li>Campaign: New Arrivals, Bestsellers  </li><li>Gift: Gift Sets  </li></ul>
-<hr>
-<h2>6. Orders</h2>
-<p><strong>Path:</strong> Admin → Orders   <strong>No create form</strong> — orders come from checkout.</p>
-<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
-<tr><td>Status filter</td><td>All / pending / confirmed / processing / shipped / delivered / cancelled</td></tr>
-<tr><td>Click order</td><td>Opens detail (address, items, totals, timeline)</td></tr>
-<tr><td>Status buttons</td><td>Move order through fulfilment</td></tr>
-<tr><td>Tracking number</td><td>Enter courier AWB (marks shipped)</td></tr>
-<tr><td>Internal note</td><td>Private ops note</td></tr>
-<tr><td>Record refund</td><td>Marks refund recorded</td></tr>
-<tr><td>Print invoice view</td><td>Browser print</td></tr>
-</tbody></table>
-<hr>
-<h2>7. Customers</h2>
-<p><strong>Path:</strong> Admin → Customers</p>
-<table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody>
-<tr><td>Search</td><td>Name / email / phone</td></tr>
-<tr><td>Click customer</td><td>Addresses + related orders</td></tr>
-<tr><td>Disable / Enable</td><td>Block or restore login</td></tr>
-</tbody></table>
-<hr>
-<h2>8. Coupons</h2>
-<p><strong>Path:</strong> Admin → Coupons   <strong>Actions:</strong> Create · Edit · Delete</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Code</td><td>text</td><td>Yes</td><td>Customer enters at cart/checkout</td><td><code>WELCOME10</code></td></tr>
-<tr><td>Type</td><td>dropdown</td><td>Yes</td><td><code>percent</code> / <code>fixed</code> / <code>free_shipping</code></td><td><code>percent</code></td></tr>
-<tr><td>Value</td><td>number</td><td>Yes</td><td>% or ₹ amount (0 for free shipping)</td><td><code>10</code></td></tr>
-<tr><td>Min order</td><td>number</td><td>Optional</td><td>Minimum cart subtotal (₹)</td><td><code>999</code></td></tr>
-<tr><td>Max discount</td><td>number</td><td>Optional</td><td>Cap for percent coupons (₹); <code>0</code> = no cap</td><td><code>500</code></td></tr>
-<tr><td>Usage limit</td><td>number</td><td>Optional</td><td>Total redemptions; <code>0</code> = unlimited</td><td><code>100</code></td></tr>
-<tr><td>Active</td><td>checkbox</td><td>Yes</td><td>Live on storefront</td><td>✓</td></tr>
-<tr><td>First order only</td><td>checkbox</td><td>Optional</td><td>New customers only</td><td>✓ / ✗</td></tr>
-</tbody></table>
-<hr>
-<h2>9. Reviews</h2>
-<p><strong>Path:</strong> Admin → Reviews   <strong>No create form</strong> — customers submit on PDP (after login).</p>
-<table><thead><tr><th>Action</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Approve</td><td>Shows on product page</td></tr>
-<tr><td>Reject</td><td>Hides from storefront</td></tr>
-<tr><td>Feature / Unfeature</td><td>Highlight review (flag)</td></tr>
-</tbody></table>
-<p>Shows product thumb, rating, title, body, customer.</p>
-<hr>
-<h2>10. Banners / homepage CMS</h2>
-<p><strong>Path:</strong> Admin → Banners   <strong>Actions:</strong> Create · Edit · Delete</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Placement</td><td>dropdown</td><td>Yes</td><td><code>hero</code> = main slider · <code>promo</code> = mid-page band · <code>story</code> = circular row under header</td><td><code>hero</code></td></tr>
-<tr><td>Title</td><td>text</td><td>Yes</td><td>Headline on banner</td><td><code>Find your lane</code></td></tr>
-<tr><td>Subtitle</td><td>text</td><td>Recommended</td><td>Supporting line</td><td>Premium perfumes…</td></tr>
-<tr><td>CTA label</td><td>text</td><td>Recommended</td><td>Button text</td><td><code>Shop bestsellers</code></td></tr>
-<tr><td>Link href</td><td>text</td><td>Recommended</td><td>Where button goes</td><td><code>/collections/bestsellers</code></td></tr>
-<tr><td>Image URL</td><td>URL</td><td>Yes</td><td>Full-bleed / story image</td><td><code>https://…/hero.jpg</code></td></tr>
-<tr><td>Sort</td><td>number</td><td>Optional</td><td>Lower first</td><td><code>1</code></td></tr>
-<tr><td>Active</td><td>checkbox</td><td>Yes</td><td>Visible on homepage</td><td>✓</td></tr>
-</tbody></table>
-<p><strong>Suggested set for client</strong></p>
-<ul><li>2× <strong>hero</strong> slides  </li><li>1× <strong>promo</strong> (gift sets / sale)  </li><li>4× <strong>story</strong> circles (For Him, For Her, Decants, Gifts)</li></ul>
-<hr>
-<h2>11. Static pages</h2>
-<p><strong>Path:</strong> Admin → Pages   <strong>Actions:</strong> Create · Edit · Delete   <strong>URL on site:</strong> <code>/pages/{slug}</code></p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Title</td><td>text</td><td>Yes</td><td>Page H1</td><td><code>Shipping Policy</code></td></tr>
-<tr><td>Slug</td><td>text</td><td>Yes</td><td>URL segment (no spaces)</td><td><code>shipping-policy</code></td></tr>
-<tr><td>Body</td><td>textarea</td><td>Yes</td><td>Full page text</td><td>Policy paragraphs</td></tr>
-<tr><td>SEO title</td><td>text</td><td>Optional</td><td>Meta title</td><td>`Shipping \</td><td>AROMA LANE`</td></tr>
-<tr><td>SEO description</td><td>text</td><td>Optional</td><td>Meta description</td><td>Short summary</td></tr>
-</tbody></table>
-<p><strong>Recommended pages:</strong> About, Shipping, Returns/Refund, Privacy, Terms.</p>
-<p><strong>FAQ note:</strong> FAQ content is managed under <strong>FAQs</strong> tab (not Pages). Site URL: <code>/pages/faq</code>.</p>
-<hr>
-<h2>12. FAQs</h2>
-<p><strong>Path:</strong> Admin → FAQs   <strong>Actions:</strong> Create · Edit · Delete</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Question</td><td>text</td><td>Yes</td><td>Accordion title</td><td><code>Are your products authentic?</code></td></tr>
-<tr><td>Answer</td><td>textarea</td><td>Yes</td><td>Expanded answer</td><td>Yes. Retail bottles are sealed…</td></tr>
-<tr><td>Sort</td><td>number</td><td>Optional</td><td>Display order</td><td><code>1</code></td></tr>
-<tr><td>Active</td><td>checkbox</td><td>Yes</td><td>Show on FAQ page</td><td>✓</td></tr>
-</tbody></table>
-<hr>
-<h2>13. Newsletter</h2>
-<p><strong>Path:</strong> Admin → Newsletter   <strong>No create form</strong> — emails arrive from storefront footer “Join”.</p>
-<table><thead><tr><th>Column / action</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Email</td><td>Subscriber address</td></tr>
-<tr><td>Joined</td><td>Signup date/time</td></tr>
-<tr><td>Remove</td><td>Delete subscriber</td></tr>
-</tbody></table>
-<hr>
-<h2>14. Contact inbox</h2>
-<p><strong>Path:</strong> Admin → Contact inbox   <strong>No create form</strong> — messages from <code>/contact</code>.</p>
-<table><thead><tr><th>Action</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Mark read</td><td>Clears “new” highlight</td></tr>
-<tr><td>Delete</td><td>Remove message</td></tr>
-</tbody></table>
-<p>Shows name, email, phone, message, status, date.</p>
-<hr>
-<h2>15. Staff &amp; roles</h2>
-<p><strong>Path:</strong> Admin → Staff   (Super admin only recommended)</p>
-<table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Name</td><td>text</td><td>Yes</td><td>Staff display name</td><td><code>Priya Sharma</code></td></tr>
-<tr><td>Email</td><td>text</td><td>Yes</td><td>Login email</td><td><code>products@aromalane.com</code></td></tr>
-<tr><td>Password</td><td>password</td><td>Yes (on create)</td><td>Temporary password</td><td>(share securely)</td></tr>
-<tr><td>Role</td><td>dropdown</td><td>Yes</td><td><code>super_admin</code> / <code>product_manager</code> / <code>order_manager</code> / <code>inventory_manager</code> / <code>support</code></td><td><code>product_manager</code></td></tr>
-</tbody></table>
-<p>List action: <strong>Disable / Enable</strong> account.</p>
-<hr>
-<h2>16. Settings</h2>
-<p><strong>Path:</strong> Admin → Settings   Click <strong>Save settings</strong> after edits.</p>
-<h3>Store / commerce fields</h3>
-<table><thead><tr><th>Field</th><th>Type</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Announcement bar text</td><td>text</td><td>Top ticker on website</td><td><code>Complimentary samples on orders above ₹2,000 · Free shipping above ₹999</code></td></tr>
-<tr><td>Flat shipping (₹)</td><td>number</td><td>Shipping when under free threshold</td><td><code>99</code></td></tr>
-<tr><td>Free shipping threshold (₹)</td><td>number</td><td>Cart total for free ship</td><td><code>999</code></td></tr>
-<tr><td>Tax rate</td><td>number</td><td>Decimal GST-style rate</td><td><code>0.18</code> (= 18%)</td></tr>
-<tr><td>COD advance (₹)</td><td>number</td><td>Partial COD advance</td><td><code>250</code></td></tr>
-<tr><td>Sample unlock threshold (₹)</td><td>number</td><td>Cart value to pick free samples</td><td><code>2000</code></td></tr>
-<tr><td>Max complimentary samples</td><td>number</td><td>How many samples allowed</td><td><code>2</code></td></tr>
-<tr><td>Low stock alert level</td><td>number</td><td>Dashboard / ops alert</td><td><code>5</code></td></tr>
-<tr><td>Support email</td><td>text</td><td>Footer / contact</td><td><code>hello@aromalane.com</code></td></tr>
-<tr><td>Support phone</td><td>text</td><td>Footer / contact</td><td><code>+91 98765 43210</code></td></tr>
-<tr><td>COD enabled</td><td>checkbox</td><td>Allow COD at checkout</td><td>✓</td></tr>
-</tbody></table>
-<h3>Notes from customers (homepage testimonials)</h3>
-<p>Section title in admin: <strong>Notes from customers</strong>   Storefront block: <strong>Worn and loved</strong></p>
-<table><thead><tr><th>Field</th><th>Type</th><th>What to fill</th><th>Example</th></tr></thead><tbody>
-<tr><td>Name</td><td>text</td><td>Customer display name</td><td><code>Ananya R.</code></td></tr>
-<tr><td>Rating</td><td>number 1–5</td><td>Stars</td><td><code>5</code></td></tr>
-<tr><td>Quote</td><td>textarea</td><td>Testimonial text</td><td><code>The decants arrived sealed…</code></td></tr>
-<tr><td>+ Add quote</td><td>button</td><td>Add another testimonial</td><td>—</td></tr>
-<tr><td>Remove</td><td>button</td><td>Delete that quote</td><td>—</td></tr>
-</tbody></table>
-<p>Remember to click <strong>Save settings</strong> after changing testimonials.</p>
-<hr>
-<h2>Recommended fill order (checklist)</h2>
-<p><label><input type="checkbox" disabled > Brands (with logo + banner URLs)</label></p>
-<p><label><input type="checkbox" disabled > Collections (with images + descriptions + featured flags)</label></p>
-<p><label><input type="checkbox" disabled > Products (images, variants, notes, flags, collections)</label></p>
-<p><label><input type="checkbox" disabled > Banners (hero / promo / story)</label></p>
-<p><label><input type="checkbox" disabled > Pages (policies + about)</label></p>
-<p><label><input type="checkbox" disabled > FAQs</label></p>
-<p><label><input type="checkbox" disabled > Coupons</label></p>
-<p><label><input type="checkbox" disabled > Settings (shipping, samples, announcement, testimonials)</label></p>
-<p><label><input type="checkbox" disabled > Staff (if needed)</label></p>
-<p><label><input type="checkbox" disabled > Spot-check storefront: home → collection → product → cart → checkout</label></p>
-<hr>
-<h2>Image notes for the client</h2>
-<ul><li>Admin accepts <strong>image URLs</strong> (not file upload in this version).</li><li>Host images on your CDN / Cloudinary / website and paste the HTTPS link.</li><li>Prefer portrait product shots (~4:5) for cards; wide images for heroes/banners.</li><li>Always preview in admin before publishing.</li></ul>
-<hr>
-<h2>What is <em>not</em> filled manually in admin</h2>
-<table><thead><tr><th>Data</th><th>Source</th></tr></thead><tbody>
-<tr><td>Orders</td><td>Customer checkout</td></tr>
-<tr><td>Customers</td><td>Registration / guest checkout</td></tr>
-<tr><td>Reviews</td><td>Product page (logged-in customers)</td></tr>
-<tr><td>Newsletter list</td><td>Footer signup</td></tr>
-<tr><td>Contact messages</td><td>Contact form</td></tr>
-<tr><td>Carts</td><td>Storefront sessions</td></tr>
-</tbody></table>
-<hr>
-<p><em>Document version: AROMA LANE admin guide — for client data entry.</em></p>
-<p class="note"><em>Tip: use “Print / Save as PDF” above to download a PDF for WhatsApp/email.</em></p>
+<tr><td>Password</td><td>password</td><td>Yes</td><td>Staff password issued by your team</td><td>Keep this private</td></tr>
+<tr><td>Sign in</td><td>button</td><td>—</td><td>Opens Overview</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h2 id="guide">4. Guide book</h2>
+<p>Left menu → <strong>Guide book</strong>. Twelve short chapters. No form. A printable copy of the short version is also at <code>/admin-guidebook.html</code>. This file is the full field list.</p>
+
+<h2 id="overview">5. Overview</h2>
+<p>Read only. No catalog form.</p>
+<table>
+<thead><tr><th>Control</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>From</td><td>date</td><td>Start of the sales window</td></tr>
+<tr><td>To</td><td>date</td><td>End of the sales window</td></tr>
+<tr><td>Apply</td><td>button</td><td>Reloads the numbers</td></tr>
+</tbody>
+</table>
+<p>Cards: Revenue, Paid orders, All orders, Customers, Products, Pending, Processing, Delivered, Cancelled, Low stock, Out of stock. Below: Recent orders, Top selling, Low stock list, Out of stock list.</p>
+
+<h2 id="products">6. Products</h2>
+<p>Left menu → <strong>Products</strong>. Create with <strong>Add product</strong>. Change with <strong>Edit</strong>, then <strong>Update product</strong>. <strong>Archive</strong> hides the product from the shop.</p>
+<h3>Main fields</h3>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Shows on the shop</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>text</td><td>Yes</td><td>Display name</td><td>Cards and product page title</td><td><code>Noir Circuit Extrait</code></td></tr>
+<tr><td>Brand</td><td>dropdown</td><td>Yes</td><td>A brand that already exists</td><td>Brand line and brand page</td><td><code>Oud &amp; Ember</code></td></tr>
+<tr><td>Type</td><td>dropdown</td><td>Yes</td><td>Perfume, Gift set, Accessory, or Sample</td><td>Gift set fills the homepage gift row</td><td><code>Perfume</code></td></tr>
+<tr><td>Gender</td><td>dropdown</td><td>Yes</td><td>Men, Women, or Unisex</td><td>For him / For her rows and filters</td><td><code>Men</code></td></tr>
+<tr><td>Family</td><td>text</td><td>Recommended</td><td>Scent family name</td><td>Product page and collection filters</td><td><code>Woody</code></td></tr>
+<tr><td>Concentration</td><td>text</td><td>Recommended</td><td>Strength</td><td>Product page</td><td><code>Extrait</code></td></tr>
+<tr><td>Primary image URL</td><td>URL</td><td>Yes, in practice</td><td>HTTPS image link. Preview appears on the left.</td><td>Card and gallery</td><td><code>https://…/bottle.jpg</code></td></tr>
+<tr><td>Second image URL</td><td>URL</td><td>Optional</td><td>Second shot</td><td>Hover on the card and extra gallery image</td><td><code>https://…/bottle-2.jpg</code></td></tr>
+<tr><td>Longevity</td><td>text</td><td>Optional</td><td>How long it lasts</td><td>Product description tab</td><td><code>10–12 hours</code></td></tr>
+<tr><td>Sillage</td><td>text</td><td>Optional</td><td>How far it projects</td><td>Product description tab</td><td><code>Strong</code></td></tr>
+<tr><td>Top notes</td><td>text</td><td>Optional</td><td>Comma-separated opening notes</td><td>Scent notes tab</td><td><code>Bergamot, Black pepper</code></td></tr>
+<tr><td>Heart notes</td><td>text</td><td>Optional</td><td>Comma-separated middle notes</td><td>Scent notes tab</td><td><code>Cedar, Rose</code></td></tr>
+<tr><td>Base notes</td><td>text</td><td>Optional</td><td>Comma-separated dry-down</td><td>Scent notes tab</td><td><code>Oud, Amber, Musk</code></td></tr>
+<tr><td>Description</td><td>textarea</td><td>Recommended</td><td>The story of the bottle</td><td>Product description tab</td><td>Two or three sentences</td></tr>
+<tr><td>featured</td><td>checkbox</td><td>Optional</td><td>Tick to include it in the gift-row pool</td><td>Homepage gifts, if gift sets are few</td><td>Tick sparingly</td></tr>
+<tr><td>bestseller</td><td>checkbox</td><td>Optional</td><td>Tick for the bestsellers row and badge</td><td>Homepage “Everyone’s favourite” and card badge</td><td>Tick</td></tr>
+<tr><td>newArrival</td><td>checkbox</td><td>Optional</td><td>Tick for the new row and New badge</td><td>Homepage “New arrivals” and card badge</td><td>Tick</td></tr>
+<tr><td>Collections</td><td>chips</td><td>Recommended</td><td>Click every collection this bottle belongs to</td><td>Those collection pages</td><td>For Him, Woody, Bestsellers</td></tr>
+</tbody>
+</table>
+<h3>Sizes — click + Add size for each</h3>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Size</td><td>text</td><td>Yes</td><td>Label on the product page and in the bag</td><td><code>50ml</code> or <code>5ml Decant</code></td></tr>
+<tr><td>SKU</td><td>text</td><td>Recommended</td><td>Unique stock code. Leave blank to let the system create one.</td><td><code>AL01-50ML</code></td></tr>
+<tr><td>Barcode</td><td>text</td><td>Optional</td><td>EAN or internal barcode</td><td><code>8901234567890</code></td></tr>
+<tr><td>MRP</td><td>number</td><td>Yes</td><td>Original price in rupees. Shown struck through when higher than Price.</td><td><code>2999</code></td></tr>
+<tr><td>Price</td><td>number</td><td>Yes</td><td>Selling price in rupees</td><td><code>2499</code></td></tr>
+<tr><td>Stock</td><td>number</td><td>Yes</td><td>Units you can sell of this size</td><td><code>20</code></td></tr>
+<tr><td>×</td><td>button</td><td>—</td><td>Removes that size when more than one exists</td><td>—</td></tr>
+</tbody>
+</table>
+<h3>List controls</h3>
+<table>
+<thead><tr><th>Control</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Search products / brands</td><td>Filters the table</td></tr>
+<tr><td>Click the product name</td><td>Opens the detail pane</td></tr>
+<tr><td>Edit</td><td>Loads the form</td></tr>
+<tr><td>Archive</td><td>Removes it from the shop. The record stays.</td></tr>
+<tr><td>Cancel edit</td><td>Clears the form</td></tr>
+</tbody>
+</table>
+<div class="note">A gift set uses Type = Gift set and usually one size, for example <code>3 × 5ml</code>. The “In this set” vial list is part of the product record. This form does not edit that list yet. Ask the team if a new gift set needs a custom contents list.</div>
+
+<h2 id="stock">7. Stock</h2>
+<p>Left menu → <strong>Stock</strong>. Use this when only the quantity changes.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>SKU</td><td>dropdown</td><td>Yes</td><td>Product and size</td><td><code>Noir Circuit Extrait — 50ml</code></td></tr>
+<tr><td>Stock</td><td>number</td><td>Yes</td><td>The new quantity, not the amount to add</td><td><code>45</code></td></tr>
+<tr><td>Reason</td><td>text</td><td>Recommended</td><td>Why it changed</td><td><code>Restock from warehouse</code></td></tr>
+</tbody>
+</table>
+<p>The table under the form is read-only: image, name, size, SKU, price, current stock. A paid order already reduces stock.</p>
+
+<h2 id="brands">8. Brands</h2>
+<p>Left menu → <strong>Brands</strong>. Create, edit, or delete.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Shows on the shop</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>text</td><td>Yes</td><td>House name</td><td>Brand pages and product cards</td><td><code>Maison Noor</code></td></tr>
+<tr><td>Slug (optional)</td><td>text</td><td>Optional</td><td>URL piece. Leave blank to generate it from the name.</td><td><code>/brands/maison-noor</code></td><td><code>maison-noor</code></td></tr>
+<tr><td>Description</td><td>textarea</td><td>Recommended</td><td>Short house story</td><td>Brand index and brand page</td><td>Warm resinous compositions.</td></tr>
+<tr><td>Logo URL</td><td>URL</td><td>Recommended</td><td>Square or portrait image</td><td>Homepage brand row</td><td><code>https://…/logo.jpg</code></td></tr>
+<tr><td>Banner URL</td><td>URL</td><td>Recommended</td><td>Wide image</td><td>Brand page hero</td><td><code>https://…/banner.jpg</code></td></tr>
+<tr><td>SEO title</td><td>text</td><td>Optional</td><td>Browser title</td><td>Search results</td><td><code>Maison Noor | AROMA LANE</code></td></tr>
+<tr><td>SEO description</td><td>text</td><td>Optional</td><td>One sentence for search</td><td>Search results</td><td>House of oud and amber.</td></tr>
+<tr><td>Sort</td><td>number</td><td>Optional</td><td>Lower numbers appear first</td><td>Brand lists</td><td><code>1</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="collections">9. Collections</h2>
+<p>Left menu → <strong>Collections</strong>. A collection is a shoppable page at <code>/collections/{slug}</code>. Products join it from the product form, not from this screen.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Shows on the shop</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>text</td><td>Yes</td><td>Title</td><td>Page heading and tiles</td><td><code>Woody</code></td></tr>
+<tr><td>Slug (optional)</td><td>text</td><td>Optional</td><td>URL piece</td><td><code>/collections/woody</code></td><td><code>woody</code></td></tr>
+<tr><td>Description</td><td>textarea</td><td>Recommended</td><td>One or two sentences</td><td>Collection hero</td><td>Cedar, sandalwood, dry woods.</td></tr>
+<tr><td>Image URL</td><td>URL</td><td>Recommended</td><td>Tile and hero photo</td><td>Collection page and homepage tiles</td><td><code>https://…/woody.jpg</code></td></tr>
+<tr><td>Kind</td><td>dropdown</td><td>Yes</td><td>Category, Campaign, Gender, Family, Gift, or Sale</td><td><strong>Family</strong> is the scent-family row. Others are ordinary pages.</td><td><code>Family</code></td></tr>
+<tr><td>Featured on homepage</td><td>checkbox</td><td>Optional</td><td>Tick for the mood tiles</td><td>Homepage “Shop by mood”</td><td>Tick three collections</td></tr>
+<tr><td>Sort</td><td>number</td><td>Optional</td><td>Lower numbers first</td><td>Tile order</td><td><code>1</code></td></tr>
+</tbody>
+</table>
+<p>Suggested set: For Him and For Her (Gender), Woody / Floral / Aquatic / Gourmand (Family), Bestsellers and New Arrivals (Campaign), Gift Sets (Gift), plus any campaign you want featured.</p>
+
+<h2 id="orders">10. Orders</h2>
+<p>Left menu → <strong>Orders</strong>. Customers create these at checkout. You update status.</p>
+<table>
+<thead><tr><th>Control</th><th>Type</th><th>What to enter</th></tr></thead>
+<tbody>
+<tr><td>All statuses</td><td>dropdown</td><td>Filter: pending, confirmed, processing, shipped, delivered, cancelled</td></tr>
+<tr><td>Order card</td><td>click</td><td>Opens address, lines, totals, payment, timeline</td></tr>
+<tr><td>confirmed / processing / shipped / delivered / cancelled</td><td>buttons</td><td>Moves the order and writes a timeline note</td></tr>
+<tr><td>Tracking number</td><td>text</td><td>Courier number. Leaving the field marks the order shipped.</td></tr>
+<tr><td>Internal note</td><td>text</td><td>Private note. Customers do not see this.</td></tr>
+<tr><td>Record refund</td><td>button</td><td>Records a refund for the order total</td></tr>
+<tr><td>Print invoice view</td><td>button</td><td>Opens the browser print dialog</td></tr>
+</tbody>
+</table>
+
+<h2 id="customers">11. Customers</h2>
+<p>Left menu → <strong>Customers</strong>. Accounts come from registration and checkout.</p>
+<table>
+<thead><tr><th>Control</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Search name, email, phone</td><td>text</td><td>What to look for</td></tr>
+<tr><td>Search</td><td>button</td><td>Runs the search</td></tr>
+<tr><td>Customer row</td><td>click</td><td>Shows email, phone, saved addresses, and orders</td></tr>
+<tr><td>Disable account / Enable account</td><td>button</td><td>Blocks or restores login</td></tr>
+</tbody>
+</table>
+
+<h2 id="coupons">12. Coupons</h2>
+<p>Left menu → <strong>Coupons</strong>. The customer types the code in the bag.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Code</td><td>text</td><td>Yes</td><td>The code, usually uppercase</td><td><code>WELCOME10</code></td></tr>
+<tr><td>Type</td><td>dropdown</td><td>Yes</td><td>Percent, Fixed, or Free shipping</td><td><code>Percent</code></td></tr>
+<tr><td>Value</td><td>number</td><td>Yes</td><td>Percent, or rupees off. Use 0 for free shipping.</td><td><code>10</code></td></tr>
+<tr><td>Min order</td><td>number</td><td>Optional</td><td>Minimum subtotal in rupees. 0 means no minimum.</td><td><code>999</code></td></tr>
+<tr><td>Max discount</td><td>number</td><td>Optional</td><td>Cap in rupees for a percent code. 0 means no cap.</td><td><code>500</code></td></tr>
+<tr><td>Usage limit</td><td>number</td><td>Optional</td><td>How many times the code can be used. 0 means unlimited.</td><td><code>100</code></td></tr>
+<tr><td>Active</td><td>checkbox</td><td>Yes</td><td>Untick to pause the code</td><td>Ticked</td></tr>
+<tr><td>First order only</td><td>checkbox</td><td>Optional</td><td>Only a customer’s first paid order</td><td>Unticked</td></tr>
+</tbody>
+</table>
+
+<h2 id="reviews">13. Reviews</h2>
+<p>Left menu → <strong>Reviews</strong>. Customers write these on a product page after login. Nothing is public until you approve it.</p>
+<table>
+<thead><tr><th>Control</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Approve</td><td>Publishes the review and updates the star average</td></tr>
+<tr><td>Reject</td><td>Hides it and recalculates the average</td></tr>
+<tr><td>Feature / Unfeature</td><td>Marks it as featured for your own use</td></tr>
+</tbody>
+</table>
+<p>Each card shows the product, stars, title, text, and customer name.</p>
+
+<h2 id="words">14. Words &amp; menus</h2>
+<p>Left menu → <strong>Words &amp; menus</strong>. Four tabs. Press <strong>Save words</strong> on the first three. Press <strong>Save menu</strong> on the last. Then refresh the shop.</p>
+
+<h3>Tab — Name &amp; footer</h3>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>What to enter</th><th>Shows on the shop</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Shop name</td><td>text</td><td>The brand name</td><td>Header, footer, hero eyebrow</td><td><code>AROMA LANE</code></td></tr>
+<tr><td>Arabic line under the name</td><td>text</td><td>Decorative Arabic. Leave the default unless you want different words.</td><td>Under the logo, on the hero, in the footer</td><td>عطور فاخرة</td></tr>
+<tr><td>Top announcement bar</td><td>text</td><td>The black strip above the header</td><td>Every page, until the visitor scrolls</td><td>Free shipping above ₹999</td></tr>
+<tr><td>Footer sentence</td><td>textarea</td><td>The short brand paragraph</td><td>Footer, under the name</td><td>Premium perfumes and honest decants.</td></tr>
+<tr><td>Footer email</td><td>text</td><td>Public inbox</td><td>Footer</td><td><code>hello@aromalane.com</code></td></tr>
+<tr><td>Footer phone</td><td>text</td><td>Public phone</td><td>Footer</td><td><code>+91 98765 43210</code></td></tr>
+<tr><td>Scrolling promises</td><td>textarea</td><td>One promise per line</td><td>Gold ticker under the story circles</td><td>Authentic sealed bottles</td></tr>
+</tbody>
+</table>
+
+<h3>Tab — Homepage</h3>
+<p>These boxes change headings and buttons only. The bottles inside a row come from product ticks and from collections. Customer quotes themselves are edited under Shipping &amp; payments.</p>
+<table>
+<thead><tr><th>Block</th><th>Fields</th><th>What the block is</th></tr></thead>
+<tbody>
+<tr><td>Big photo — second button</td><td>Button text, Button link</td><td>The text link beside Shop now on the hero. The main button text comes from the hero banner.</td></tr>
+<tr><td>Gift row</td><td>Small label, Heading, Sentence, Button text, Button link</td><td>“Gifts that smell like celebration”</td></tr>
+<tr><td>Bestsellers</td><td>Small label, Heading, Sentence, Button text, Button link</td><td>Dark product row</td></tr>
+<tr><td>Shop by mood</td><td>Small label, Heading, Sentence</td><td>Large tiles. Which tiles appear is Featured on the collection.</td></tr>
+<tr><td>Scent families</td><td>Small label, Heading, Sentence</td><td>Family tiles. Which tiles appear is Kind = Family.</td></tr>
+<tr><td>Not sure where to start</td><td>Small label, Heading, Sentence, plus Buttons (text and link, add or remove)</td><td>The guidance band with For her / For him / Try decants</td></tr>
+<tr><td>New arrivals</td><td>Small label, Heading, Sentence, Button text, Button link</td><td>Products ticked New arrival</td></tr>
+<tr><td>For her</td><td>Small label, Heading, Button text, Button link</td><td>Products with Gender = Women</td></tr>
+<tr><td>For him</td><td>Small label, Heading, Button text, Button link</td><td>Products with Gender = Men</td></tr>
+<tr><td>Brands</td><td>Small label, Heading, Sentence, Button text, Button link</td><td>Active brands</td></tr>
+<tr><td>Customer quotes</td><td>Small label, Heading, Sentence</td><td>Heading above the quotes. The quotes are on Shipping &amp; payments.</td></tr>
+</tbody>
+</table>
+<p>A button link is a path such as <code>/collections/for-her</code>, <code>/brands</code>, or <code>/pages/about</code>.</p>
+
+<h3>Tab — Product page</h3>
+<p>This copy is shared by every product. The bottle’s own name, price, notes, and description stay on the product form.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>What to enter</th><th>Shows on the shop</th></tr></thead>
+<tbody>
+<tr><td>Checkout line</td><td>text</td><td>The small line under the buttons</td><td>Under Add to bag</td></tr>
+<tr><td>Authenticity heading</td><td>text</td><td>Title of the trust box</td><td>Product page</td></tr>
+<tr><td>Authenticity sentence</td><td>textarea</td><td>Why the bottle is genuine</td><td>Product page</td></tr>
+<tr><td>Three promise boxes</td><td>three texts each</td><td>Small label, title, and detail. There are three boxes: payment, delivery, assurance.</td><td>The row under the authenticity box</td></tr>
+<tr><td>Returns heading</td><td>text</td><td>Tab heading</td><td>Return &amp; refund tab</td></tr>
+<tr><td>Returns paragraph</td><td>textarea</td><td>The short policy</td><td>Return &amp; refund tab</td></tr>
+<tr><td>Full policy link</td><td>text</td><td>Path of the long page</td><td>Link under the paragraph. Default <code>/pages/return-refund-policy</code></td></tr>
+<tr><td>Decants heading</td><td>text</td><td>Tab heading</td><td>About decants tab</td></tr>
+<tr><td>Decants paragraph</td><td>textarea</td><td>What a decant is</td><td>About decants tab</td></tr>
+<tr><td>Decant points</td><td>title + sentence, repeatable</td><td>Use + Add point or Remove</td><td>Four short points under the decant paragraph</td></tr>
+</tbody>
+</table>
+
+<h3>Tab — Menus</h3>
+<p>Switch between <strong>Top menu</strong> and <strong>Footer links</strong>. Press <strong>Save menu</strong>.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Label</td><td>text</td><td>Words the visitor clicks</td><td><code>For Her</code></td></tr>
+<tr><td>Link</td><td>text</td><td>Where it goes</td><td><code>/collections/for-her</code></td></tr>
+<tr><td>Dropdown label</td><td>text</td><td>Top menu only. A link inside the dropdown.</td><td><code>Floral</code></td></tr>
+<tr><td>Dropdown link</td><td>text</td><td>Top menu only</td><td><code>/collections/floral</code></td></tr>
+<tr><td>+ Dropdown link</td><td>button</td><td>Adds a child under that top item</td><td>—</td></tr>
+<tr><td>+ Add link</td><td>button</td><td>Adds a new top-level item</td><td>—</td></tr>
+<tr><td>Remove</td><td>button</td><td>Deletes that row. Save menu afterwards.</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h2 id="banners">15. Banners</h2>
+<p>Left menu → <strong>Banners</strong>. Create, edit, or delete.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Placement</td><td>dropdown</td><td>Yes</td><td>Hero = the big photo. Promo = the wide band in the middle. Story = a round circle under the hero.</td><td><code>Hero</code></td></tr>
+<tr><td>Eyebrow (small label)</td><td>text</td><td>Optional</td><td>Small line above the promo headline. Hero uses the shop name instead.</td><td><code>Limited edit</code></td></tr>
+<tr><td>Title</td><td>text</td><td>Yes</td><td>Headline</td><td><code>Find your lane</code></td></tr>
+<tr><td>Subtitle</td><td>text</td><td>Recommended</td><td>Sentence under the headline</td><td>Premium perfumes, honest decants.</td></tr>
+<tr><td>CTA label</td><td>text</td><td>Recommended</td><td>Button text. On a story circle this is the caption.</td><td><code>Shop now</code></td></tr>
+<tr><td>Link href</td><td>text</td><td>Recommended</td><td>Where the banner goes</td><td><code>/collections/bestsellers</code></td></tr>
+<tr><td>Image URL</td><td>URL</td><td>Yes</td><td>Wide photo for hero and promo. Square-ish for a story.</td><td><code>https://…/hero.jpg</code></td></tr>
+<tr><td>Sort</td><td>number</td><td>Optional</td><td>Lower numbers first. Hero slides rotate in this order.</td><td><code>1</code></td></tr>
+<tr><td>Active</td><td>checkbox</td><td>Yes</td><td>Untick to hide without deleting</td><td>Ticked</td></tr>
+</tbody>
+</table>
+<p>A complete homepage usually has two hero slides, one promo, and four story circles.</p>
+
+<h2 id="pages">16. Pages</h2>
+<p>Left menu → <strong>Pages</strong>. Public address: <code>/pages/{slug}</code>.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Title</td><td>text</td><td>Yes</td><td>Page heading</td><td><code>Shipping Policy</code></td></tr>
+<tr><td>Slug</td><td>text</td><td>Yes</td><td>URL piece, lowercase, hyphens, no spaces</td><td><code>shipping-policy</code></td></tr>
+<tr><td>Body</td><td>textarea</td><td>Yes</td><td>The full page</td><td>Dispatch within 24–48 hours.</td></tr>
+<tr><td>SEO title</td><td>text</td><td>Optional</td><td>Browser title</td><td><code>Shipping Policy | AROMA LANE</code></td></tr>
+<tr><td>SEO description</td><td>text</td><td>Optional</td><td>Search summary</td><td>How AROMA LANE ships orders.</td></tr>
+</tbody>
+</table>
+<p>Keep these slugs if the footer already links to them: <code>about</code>, <code>shipping-policy</code>, <code>return-refund-policy</code>, <code>privacy-policy</code>, <code>terms</code>.</p>
+
+<h2 id="faqs">17. FAQs</h2>
+<p>Left menu → <strong>FAQs</strong>. Shown on the FAQ page.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Question</td><td>text</td><td>Yes</td><td>The question</td><td><code>Are your products authentic?</code></td></tr>
+<tr><td>Answer</td><td>textarea</td><td>Yes</td><td>The answer</td><td>Yes. Retail bottles are sealed.</td></tr>
+<tr><td>Sort</td><td>number</td><td>Optional</td><td>Lower numbers first</td><td><code>1</code></td></tr>
+<tr><td>Active</td><td>checkbox</td><td>Yes</td><td>Untick to hide one question</td><td>Ticked</td></tr>
+</tbody>
+</table>
+
+<h2 id="newsletter">18. Newsletter</h2>
+<p>Left menu → <strong>Newsletter</strong>. No create form. Addresses arrive when someone uses Join in the footer.</p>
+<table>
+<thead><tr><th>Column / control</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Email</td><td>The address they typed</td></tr>
+<tr><td>Joined</td><td>Date and time</td></tr>
+<tr><td>Remove</td><td>Deletes that subscriber</td></tr>
+</tbody>
+</table>
+
+<h2 id="messages">19. Messages</h2>
+<p>Left menu → <strong>Messages</strong>. These come from the contact form. You cannot compose one here.</p>
+<table>
+<thead><tr><th>What you see</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Name, email, phone</td><td>Who wrote</td></tr>
+<tr><td>Message</td><td>What they sent</td></tr>
+<tr><td>Status and date</td><td>New or read, and when</td></tr>
+<tr><td>Mark read</td><td>Clears the new state</td></tr>
+<tr><td>Delete</td><td>Removes the message</td></tr>
+</tbody>
+</table>
+
+<h2 id="shipping">20. Shipping &amp; payments</h2>
+<p>Left menu → <strong>Shipping &amp; payments</strong>. These numbers change the bag and checkout. Press <strong>Save settings</strong>. Shop sentences live under Words &amp; menus, so this screen does not edit the announcement bar.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>What to enter</th><th>Effect</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Flat shipping (₹)</td><td>number</td><td>Charge when the bag is under the free threshold</td><td>Checkout shipping line</td><td><code>99</code></td></tr>
+<tr><td>Free shipping threshold (₹)</td><td>number</td><td>Subtotal that makes shipping free</td><td>Bag message and shipping maths</td><td><code>999</code></td></tr>
+<tr><td>Tax rate</td><td>number</td><td>Decimal. 0.18 means 18%.</td><td>Tax line</td><td><code>0.18</code></td></tr>
+<tr><td>COD advance (₹)</td><td>number</td><td>Amount taken online on partial COD</td><td>Checkout when COD is on</td><td><code>250</code></td></tr>
+<tr><td>Sample unlock threshold (₹)</td><td>number</td><td>Bag value that unlocks free samples</td><td>Checkout sample picker</td><td><code>2000</code></td></tr>
+<tr><td>Max complimentary samples</td><td>number</td><td>How many they may choose</td><td>Checkout</td><td><code>2</code></td></tr>
+<tr><td>Low stock alert level</td><td>number</td><td>At or below this, Overview marks low stock</td><td>Overview only</td><td><code>5</code></td></tr>
+<tr><td>Support email</td><td>text</td><td>Same public email as the footer</td><td>Footer</td><td><code>hello@aromalane.com</code></td></tr>
+<tr><td>Support phone</td><td>text</td><td>Same public phone as the footer</td><td>Footer</td><td><code>+91 98765 43210</code></td></tr>
+<tr><td>COD enabled</td><td>checkbox</td><td>Allow partial COD</td><td>Checkout payment choices</td><td>Ticked</td></tr>
+</tbody>
+</table>
+<h3>Notes from customers</h3>
+<p>Homepage block “Worn &amp; loved”. Press <strong>+ Add quote</strong>, fill the row, then <strong>Save settings</strong>.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>text</td><td>How the person is credited</td><td><code>Ananya R.</code></td></tr>
+<tr><td>Rating</td><td>number</td><td>1 to 5 stars</td><td><code>5</code></td></tr>
+<tr><td>Quote</td><td>textarea</td><td>The sentence they said</td><td>The decants arrived sealed.</td></tr>
+<tr><td>Remove</td><td>button</td><td>Deletes that quote. Save afterwards.</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h2 id="staff">21. Staff</h2>
+<p>Left menu → <strong>Staff</strong>. Super admin only.</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Required</th><th>What to enter</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td>text</td><td>Yes</td><td>Their name</td><td><code>Priya Sharma</code></td></tr>
+<tr><td>Email</td><td>text</td><td>Yes</td><td>Login email. Must be unique.</td><td><code>products@aromalane.com</code></td></tr>
+<tr><td>Password</td><td>password</td><td>Yes on create</td><td>A temporary password. Share it privately.</td><td>—</td></tr>
+<tr><td>Role</td><td>dropdown</td><td>Yes</td><td>See the table under this one</td><td><code>product_manager</code></td></tr>
+<tr><td>Add staff</td><td>button</td><td>—</td><td>Creates the account</td><td>—</td></tr>
+<tr><td>Disable / Enable</td><td>button</td><td>—</td><td>Blocks or restores that login</td><td>—</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>Role</th><th>Typical work</th></tr></thead>
+<tbody>
+<tr><td>super_admin</td><td>Everything, including shipping rules, coupons, and staff</td></tr>
+<tr><td>product_manager</td><td>Products, brands, collections, banners, pages, FAQs, reviews</td></tr>
+<tr><td>order_manager</td><td>Orders</td></tr>
+<tr><td>inventory_manager</td><td>Stock</td></tr>
+<tr><td>support</td><td>Orders (read), customers, reviews, messages</td></tr>
+</tbody>
+</table>
+<div class="note">Words &amp; menus and Shipping &amp; payments save as the super admin. A product manager can edit banners, pages, and menus, but not the shipping numbers.</div>
+
+<h2 id="auto">22. What fills itself</h2>
+<table>
+<thead><tr><th>Data</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>Orders</td><td>Checkout</td></tr>
+<tr><td>Customers</td><td>Register and checkout</td></tr>
+<tr><td>Reviews</td><td>Product page, after the customer is logged in</td></tr>
+<tr><td>Newsletter</td><td>Footer Join</td></tr>
+<tr><td>Messages</td><td>Contact form</td></tr>
+<tr><td>Stock after a sale</td><td>Reduced when an order is paid</td></tr>
+</tbody>
+</table>
+
+<h3>Images</h3>
+<ul>
+<li>Paste an HTTPS link. The panel does not upload a file from your computer.</li>
+<li>Product cards look best with a portrait photo, about 4:5.</li>
+<li>Hero and promo banners look best wide.</li>
+<li>Check the preview, save, then open the shop.</li>
+</ul>
+
+<p><em>AROMA LANE admin data guide. Covers every screen in the current panel, including Words &amp; menus.</em></p>
 </div>
 </body>
 </html>

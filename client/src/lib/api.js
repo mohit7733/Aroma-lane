@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const API_ORIGIN = 'https://aroma-lane.onrender.com/api';
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_ORIGIN,
 });
 
 api.interceptors.request.use((config) => {
@@ -23,7 +25,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !original._retry && localStorage.getItem('al_refresh')) {
       original._retry = true;
       try {
-        const { data } = await axios.post('/api/auth/refresh', {
+        const { data } = await axios.post(`${API_ORIGIN}/auth/refresh`, {
           refreshToken: localStorage.getItem('al_refresh'),
         });
         localStorage.setItem('al_access', data.accessToken);
