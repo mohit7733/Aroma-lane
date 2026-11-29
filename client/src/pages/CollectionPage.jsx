@@ -199,7 +199,7 @@ export default function CollectionPage() {
               </button>
             </EmptyState>
           ) : (
-            <div className="grid grid-cols-2 gap-5 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
               {data.products.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

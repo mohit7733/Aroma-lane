@@ -81,7 +81,7 @@ function AdminShell() {
   return (
     <div className="min-h-screen bg-[#f3efe8] text-text">
       <div className="grid min-h-screen md:grid-cols-[240px_1fr]">
-        <aside className="sticky top-0 flex max-h-screen flex-col border-r border-border bg-[#171412] p-5 text-[#f6f1ea]">
+        <aside className="flex flex-col border-r border-border bg-[#171412] p-4 text-[#f6f1ea] md:sticky md:top-0 md:max-h-screen md:p-5">
           <div className="flex items-center gap-3">
             <img src="/logo.png" alt="" className="h-10 w-10 invert" />
             <div>
@@ -89,9 +89,9 @@ function AdminShell() {
               <p className="text-[10px] uppercase tracking-[0.18em] text-secondary">{user.role.replaceAll('_', ' ')}</p>
             </div>
           </div>
-          <nav className="mt-8 min-h-0 flex-1 space-y-4 overflow-y-auto text-sm">
+          <nav className="mt-4 flex min-h-0 flex-1 gap-4 overflow-x-auto text-sm md:mt-8 md:block md:space-y-4 md:overflow-y-auto">
             {navGroups.map((group) => (
-              <div key={group.label}>
+              <div key={group.label} className="shrink-0 md:shrink">
                 <p className="px-3 pb-1 text-[10px] uppercase tracking-[0.18em] text-[#c6a15b]">{group.label}</p>
                 {group.items.map(([path, label]) => (
                   <NavLink
@@ -99,7 +99,7 @@ function AdminShell() {
                     to={`/admin/${path}`}
                     end={path === ''}
                     className={({ isActive }) =>
-                      `block rounded-sm px-3 py-2 ${isActive ? 'bg-secondary text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'}`
+                      `block whitespace-nowrap rounded-sm px-3 py-2 ${isActive ? 'bg-secondary text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'}`
                     }
                   >
                     {label}

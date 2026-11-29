@@ -73,7 +73,7 @@ export default function HomePage() {
               key={hero._id || slide}
               src={hero.image}
               alt={hero.title || shopName}
-              className="mx-auto block max-h-[calc(100vh-6.5rem)] w-full object-contain"
+              className="mx-auto block h-auto w-full object-contain md:max-h-[calc(100vh-6.5rem)]"
             />
           </Link>
           {heroes.length > 1 && (
@@ -113,8 +113,8 @@ export default function HomePage() {
       <section className="border-b border-border bg-surface/60 py-8" data-lux="section">
         <div className="container-pad flex gap-6 overflow-x-auto pb-1 md:justify-center md:gap-10" data-lux="stories">
           {(data.stories || []).map((s) => (
-            <Link key={s._id} to={s.href} className="group min-w-[88px] text-center">
-              <div className="mx-auto h-[88px] w-[88px] overflow-hidden rounded-full border border-secondary/40 p-[3px] transition group-hover:border-secondary">
+            <Link key={s._id} to={s.href} className="group min-w-[72px] shrink-0 text-center sm:min-w-[88px]">
+              <div className="mx-auto h-[72px] w-[72px] overflow-hidden rounded-full border border-secondary/40 p-[3px] transition group-hover:border-secondary sm:h-[88px] sm:w-[88px]">
                 <img
                   src={s.image}
                   alt={s.title}
@@ -188,7 +188,7 @@ export default function HomePage() {
             }
           />
           <div
-            className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6 [&_.text-muted]:text-white/50 [&_a]:text-[#f6f1ea] [&_article]:text-[#f6f1ea]"
+            className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6 [&_.text-muted]:text-white/50 [&_a]:text-[#f6f1ea] [&_article]:text-[#f6f1ea]"
             data-lux="stagger"
           >
             {data.bestsellers.map((p) => (
@@ -211,7 +211,7 @@ export default function HomePage() {
               <Link
                 key={c._id}
                 to={`/collections/${c.slug}`}
-                className={`group relative min-h-[440px] overflow-hidden bg-black ${i === 1 ? 'md:translate-y-8' : ''}`}
+                className={`group relative min-h-[260px] overflow-hidden bg-black sm:min-h-[360px] md:min-h-[440px] ${i === 1 ? 'md:translate-y-8' : ''}`}
                 data-lux="clip"
               >
                 {c.image && (

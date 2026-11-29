@@ -27,7 +27,7 @@ export default function CartPage() {
     <div className="container-pad py-10">
       <Seo title="Bag" />
       <h1 className="font-display text-4xl">Bag</h1>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_0.8fr]">
+      <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-[1.4fr_0.8fr] lg:gap-10">
         <ul className="space-y-5">
           {cart.items.map((item) => (
             <li key={item.sku} className="flex gap-4 border-b border-border pb-5">

@@ -28,7 +28,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t-2 border-[#c6a15b] bg-[#0e0c0a] text-[#f6f1e7]">
-      <div className="container-pad grid gap-12 py-16 md:grid-cols-[1.35fr_1fr_1fr]">
+      <div className="container-pad grid gap-10 py-12 md:grid-cols-[1.35fr_1fr_1fr] md:gap-12 md:py-16">
         <div>
           <img src="/logo.png" alt="" className="mb-5 h-14 w-14 invert" />
           <h3 className="font-display text-3xl tracking-[0.22em]">{site?.storeName || 'AROMA LANE'}</h3>
@@ -45,7 +45,7 @@ export default function Footer() {
               'Premium perfumes, honest decants, and gift-ready discovery sets — composed for everyday luxury.'}
           </p>
           <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-secondary">Newsletter</p>
-          <form onSubmit={subscribe} className="mt-3 flex max-w-md gap-2">
+          <form onSubmit={subscribe} className="mt-3 flex max-w-md flex-col gap-2 sm:flex-row">
             <Input
               value={email}
               onChange={(e) => setEmail(e.target.value)}

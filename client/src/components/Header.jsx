@@ -237,99 +237,63 @@ export default function Header({ announcement }) {
             </div>
           </div>
 
-        <div className="container-pad grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-2 md:hidden">
-          <div className="flex items-center gap-3">
-            <button className="md:hidden" aria-label="Menu" onClick={() => dispatch(toggleMobileNav())}>
-              ☰
-            </button>
-            <div className="relative hidden w-full max-w-xs md:block">
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') submitSearch();
-                }}
-                placeholder="Search fragrances"
-                className="w-full border-b border-border bg-transparent py-1 text-sm outline-none"
-              />
-              {suggestions.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-50 border border-border bg-surface shadow-lg">
-                  {suggestions.map((s) => (
-                    <Link
-                      key={s.slug}
-                      to={`/products/${s.slug}`}
-                      className="flex items-center gap-3 px-3 py-2 text-sm hover:bg-background"
-                      onClick={() => setSuggestions([])}
-                    >
-                      {s.image && <img src={s.image} alt="" className="h-10 w-8 object-cover" />}
-                      {s.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <Link to="/" className="justify-self-center text-center" onClick={() => dispatch(closeMobileNav())}>
-            <img
-              src="/logo.png"
-              alt={shopName}
-              className="mx-auto h-9 w-9 object-contain"
-            />
-            <div
-              className="mt-0.5 font-display text-sm tracking-[0.28em]"
-            >
-              {shopName}
-            </div>
+        <div className="container-pad flex items-center justify-between gap-2 py-2 md:hidden">
+          <button aria-label="Menu" onClick={() => dispatch(toggleMobileNav())} className="px-1 text-lg">
+            ☰
+          </button>
+          <Link to="/" className="flex min-w-0 items-center gap-2" onClick={() => dispatch(closeMobileNav())}>
+            <img src="/logo.png" alt="" className="h-10 w-10 shrink-0 object-contain" />
+            <span className="truncate font-display text-[13px] tracking-[0.18em]">{shopName}</span>
           </Link>
-
-          <div
-            className="flex items-center justify-end gap-3.5 text-[11px] uppercase tracking-[0.14em]"
-          >
-            <Link to={user ? '/account' : '/account/login'} className="hidden sm:inline hover:text-secondary">
-              {user ? 'Account' : 'Login'}
+          <div className="flex shrink-0 items-center gap-3 text-[#2c261f]">
+            <button type="button" aria-label="Search" onClick={() => setSearchOpen((open) => !open)}>
+              <IconSearch />
+            </button>
+            <Link to="/account/wishlist" aria-label="Wishlist">
+              <IconHeart />
             </Link>
-            <Link to="/account/wishlist" className="hover:text-secondary">
-              Wishlist
-            </Link>
-            <button onClick={() => dispatch(openCart())} className="relative hover:text-secondary">
-              Bag
+            <button type="button" aria-label="Bag" onClick={() => dispatch(openCart())} className="relative">
+              <IconBag />
               {count > 0 && (
-                <span className="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1 text-[10px] tracking-normal text-white">
+                <span className="absolute -right-2 -top-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-secondary px-1 text-[9px] text-white">
                   {count}
                 </span>
               )}
             </button>
           </div>
         </div>
-
-        <nav
-          className="hidden"
-        >
-          {menus.map((item) => (
-            <div
-              key={item.label}
-              className="relative"
-              onMouseEnter={() => setOpenMenu(item.label)}
-              onMouseLeave={() => setOpenMenu(null)}
-            >
-              <Link to={item.href} className="py-2 transition hover:text-secondary">
-                {item.label}
-              </Link>
-              {item.children?.length > 0 && openMenu === item.label && (
-                <div className="absolute left-1/2 top-full z-50 min-w-52 -translate-x-1/2 border border-border bg-surface p-4 shadow-xl">
-                  <div className="grid gap-2 text-[11px] normal-case tracking-normal">
-                    {item.children.map((c) => (
-                      <Link key={c.href} to={c.href} className="hover:text-secondary">
-                        {c.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
-        </nav>
+        {searchOpen && (
+          <div className="container-pad border-t border-border py-2 md:hidden">
+            <input
+              autoFocus
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') submitSearch();
+              }}
+              placeholder="Search fragrances"
+              className="w-full border-b border-border bg-transparent py-2 text-sm outline-none"
+            />
+            {suggestions.length > 0 && (
+              <div className="mt-2">
+                {suggestions.map((s) => (
+                  <Link
+                    key={s.slug}
+                    to={`/products/${s.slug}`}
+                    className="flex items-center gap-3 py-2 text-sm"
+                    onClick={() => {
+                      setSuggestions([]);
+                      setSearchOpen(false);
+                    }}
+                  >
+                    {s.image && <img src={s.image} alt="" className="h-10 w-8 object-cover" />}
+                    {s.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {mobileNavOpen && (

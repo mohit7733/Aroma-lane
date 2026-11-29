@@ -50,7 +50,7 @@ export function Badge({ children, tone = 'sale' }) {
 export function SectionHeading({ eyebrow, title, subtitle, action, align = 'left' }) {
   return (
     <div
-      className={`mb-10 flex flex-wrap gap-4 ${
+      className={`mb-6 flex flex-wrap gap-4 md:mb-10 ${
         align === 'center' ? 'flex-col items-center text-center' : 'items-end justify-between'
       }`}
     >
@@ -60,7 +60,7 @@ export function SectionHeading({ eyebrow, title, subtitle, action, align = 'left
         )}
         <ArabDivider className={`mb-4 ${align === 'center' ? 'justify-center' : ''}`} />
         <div className="hidden" data-lux="rule" />
-        <h2 className="font-display text-3xl leading-tight md:text-5xl" data-lux="heading">
+        <h2 className="font-display text-[1.7rem] leading-tight sm:text-3xl md:text-5xl" data-lux="heading">
           {title}
         </h2>
         {subtitle && <p className="mt-3 max-w-xl text-sm text-muted md:text-base">{subtitle}</p>}

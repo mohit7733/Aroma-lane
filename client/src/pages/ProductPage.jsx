@@ -175,13 +175,13 @@ export default function ProductPage() {
             )}
           </div>
           {product.images.length > 0 && (
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex gap-2 overflow-x-auto">
               {product.images.map((image, i) => (
                 <button
                   key={image.url || i}
                   type="button"
                   onClick={() => setImg(i)}
-                  className={`h-[72px] w-[72px] overflow-hidden border bg-white ${img === i ? 'border-[#c4a574]' : 'border-[#e7e1d8]'}`}
+                  className={`h-16 w-16 shrink-0 overflow-hidden border bg-white sm:h-[72px] sm:w-[72px] ${img === i ? 'border-[#c4a574]' : 'border-[#e7e1d8]'}`}
                 >
                   <img src={image.url} alt="" className="h-full w-full object-cover" />
                 </button>
@@ -319,13 +319,13 @@ export default function ProductPage() {
             </p>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 border border-[#e7e1d8] bg-white">
+          <div className="mt-4 grid grid-cols-1 border border-[#e7e1d8] bg-white sm:grid-cols-3">
             {(pageCopy?.assurances || [
               { kicker: 'Payment', title: 'Partial COD', detail: 'Advance now, balance on delivery' },
               { kicker: 'Delivery', title: 'Fast dispatch', detail: 'Free shipping above ₹999' },
               { kicker: 'Assurance', title: '100% authentic', detail: 'Sealed bottles and honest decants' },
             ]).map((item, i) => (
-              <div key={item.kicker || i} className={`px-3 py-4 text-center ${i ? 'border-l border-[#e7e1d8]' : ''}`}>
+              <div key={item.kicker || i} className={`px-3 py-3 text-center sm:py-4 ${i ? 'border-t border-[#e7e1d8] sm:border-l sm:border-t-0' : ''}`}>
                 <p className="text-[10px] uppercase tracking-[0.16em] text-secondary">{item.kicker}</p>
                 <p className="mt-1 text-xs font-semibold">{item.title}</p>
                 <p className="mt-1 text-[11px] leading-snug text-muted">{item.detail}</p>
@@ -339,7 +339,7 @@ export default function ProductPage() {
 
       <section id="product-details" className="scroll-mt-24 border-y border-[#e6d8c2] bg-[#efe2cc]">
       <div className="container-pad py-12 lg:py-16">
-        <div className="flex flex-wrap gap-x-8 gap-y-3 border-b border-[#e7e1d8] text-[12px] font-semibold uppercase tracking-[0.14em]">
+        <div className="flex gap-x-5 overflow-x-auto border-b border-[#e7e1d8] text-[11px] font-semibold uppercase tracking-[0.08em] sm:flex-wrap sm:gap-x-8 sm:text-[12px] sm:tracking-[0.14em]">
           {[
             ['description', 'Product description'],
             ['notes', 'Scent notes'],
@@ -350,7 +350,7 @@ export default function ProductPage() {
             <button
               key={id}
               type="button"
-              className={`pb-3 ${tab === id ? 'border-b-2 border-[#c4a574] text-[#c4a574]' : 'text-[#8a8178]'}`}
+              className={`shrink-0 pb-3 ${tab === id ? 'border-b-2 border-[#c4a574] text-[#c4a574]' : 'text-[#8a8178]'}`}
               onClick={() => setTab(id)}
             >
               {label}
